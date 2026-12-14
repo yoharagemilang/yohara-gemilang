@@ -4,6 +4,7 @@ import { isRouteErrorResponse, Link, Links, Meta, Outlet, Scripts, ScrollRestora
 
 import latinFont from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 
+import { PageTransition } from '~/components/public/layout/page-transition';
 import { SiteSplash } from '~/components/public/layout/site-splash';
 import type { Route } from './+types/root';
 import './app.css';
@@ -50,6 +51,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={() => import('~/lib/motion-features').then((mod) => mod.default)} strict>
+        <PageTransition />
         <Outlet />
       </LazyMotion>
     </MotionConfig>
