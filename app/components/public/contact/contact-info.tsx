@@ -1,5 +1,5 @@
 // app/components/public/contact/contact-info.tsx
-// Kartu kontak: alamat, WhatsApp, telepon, email, jam kerja. Item kosong dilewati.
+// Daftar kontak: alamat, WhatsApp, telepon, email, jam kerja. Item kosong dilewati. Tanpa kotak dan tanpa garis.
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -9,13 +9,13 @@ import type { SiteInfo } from '~/services/site.server';
 
 function Row({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
-    <div className="flex gap-4 border-b border-line py-5 first:pt-0 last:border-b-0 last:pb-0">
+    <div className="flex gap-4 py-4 first:pt-0 last:pb-0">
       <span aria-hidden className="mt-0.5 text-brand">
         {icon}
       </span>
       <div className="min-w-0">
         <p className="text-[0.8rem] text-mute">{label}</p>
-        <div className="mt-1 text-[0.98rem] font-medium wrap-break-word whitespace-pre-line">{children}</div>
+        <div className="mt-1 text-[0.98rem] font-medium break-words whitespace-pre-line">{children}</div>
       </div>
     </div>
   );
@@ -26,7 +26,7 @@ const linkClass = 'underline-offset-4 transition-colors hover:text-brand hover:u
 export function ContactInfo({ site }: { site: SiteInfo }) {
   const iconProps = { className: 'size-5', strokeWidth: 1.5 } as const;
   return (
-    <div className="rounded-xl border border-line bg-white p-7 md:p-9">
+    <div>
       {site.address ? (
         <Row icon={<MapPin {...iconProps} />} label="Alamat">
           {site.address}

@@ -16,15 +16,11 @@ export type ArticleCardItem = {
 };
 
 function Meta({ article }: { article: ArticleCardItem }) {
-  return (
-    <div className="mb-2 text-[0.8rem] text-mute">
-      <b className="mr-2.5 font-semibold text-brand">{article.category}</b>
-      {article.publishedAt ? formatDateId(article.publishedAt) : null}
-    </div>
-  );
+  if (!article.publishedAt) return null;
+  return <p className="mb-2 text-[0.85rem] text-mute">{formatDateId(article.publishedAt)}</p>;
 }
 
-/** main: kartu besar dengan ringkasan. side: kartu ringkas, gambar di kiri. */
+/** main: gambar besar dengan ringkasan. side: gambar kecil di kiri. wide: gambar dan teks berdampingan untuk satu artikel. Kategori berupa label putih di pojok gambar. */
 export function ArticleCard({
   article,
   variant = 'main',
@@ -32,28 +28,39 @@ export function ArticleCard({
   headingLevel: H = 'h3',
 }: {
   article: ArticleCardItem;
-  variant?: 'main' | 'side';
+  variant?: 'main' | 'side' | 'wide';
   className?: string;
   /** h2 dipakai di halaman daftar yang tidak punya h2 di atasnya. */
   headingLevel?: 'h2' | 'h3';
 }) {
-  const main = variant === 'main';
+  const wide = variant === 'wide';
+  const main = variant === 'main' || wide;
   return (
-    <Link prefetch="intent" to={`/artikel/${article.slug}`} className={cn('group block overflow-hidden rounded-xl border border-line bg-white', !main && 'grid min-[520px]:grid-cols-[150px_1fr]', className)}>
-      <div className={cn('relative overflow-hidden bg-[#d9d8d4]', main ? 'aspect-video' : 'aspect-video min-[520px]:aspect-auto min-[520px]:min-h-40')}>
+    <Link
+      prefetch="intent"
+      to={`/artikel/${article.slug}`}
+      className={cn(
+        'group grid gap-5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand',
+        !main && 'min-[520px]:grid-cols-[190px_1fr] min-[520px]:items-center',
+        wide && 'lg:grid-cols-12 lg:items-center lg:gap-12',
+        className,
+      )}
+    >
+      <div className={cn('relative overflow-hidden rounded-xl bg-line', main ? 'aspect-video' : 'aspect-video min-[520px]:aspect-4/3', wide && 'lg:col-span-7')}>
         {article.cover ? (
           <CldImage
             media={article.cover}
             widths={main ? [480, 720, 1200] : [320, 480, 720]}
-            sizes={main ? '(min-width: 900px) 55vw, 100vw' : '(min-width: 520px) 150px, 100vw'}
-            className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+            sizes={main ? '(min-width: 900px) 55vw, 100vw' : '(min-width: 520px) 190px, 100vw'}
+            className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
           />
         ) : null}
+        <span className={cn('absolute rounded-md bg-white font-medium text-ink', main ? 'top-4 left-4 px-3 py-1.5 text-[0.82rem]' : 'top-2.5 left-2.5 px-2 py-1 text-[0.75rem]')}>{article.category}</span>
       </div>
-      <div className={main ? 'px-7 pt-6 pb-7.5' : 'self-center px-5.5 py-5'}>
+      <div className={cn(wide && 'lg:col-span-5')}>
         <Meta article={article} />
-        <H className={cn('leading-[1.15] font-semibold tracking-[-0.02em] group-hover:text-brand', main ? 'text-[1.65rem]' : 'text-[1.05rem]')}>{article.title}</H>
-        {main ? <p className="mt-3 max-w-[62ch] text-[0.94rem] text-mute">{article.excerpt}</p> : <p className="mt-2 line-clamp-2 text-[0.88rem] text-mute">{article.excerpt}</p>}
+        <H className={cn('leading-[1.25] font-semibold text-balance transition-colors group-hover:text-brand', wide ? 'text-[1.5rem] lg:text-[1.9rem]' : main ? 'text-[1.5rem]' : 'text-[1.1rem]')}>{article.title}</H>
+        {main ? <p className="mt-3 max-w-[62ch] text-[0.96rem] text-mute">{article.excerpt}</p> : <p className="mt-2 line-clamp-2 text-[0.9rem] text-mute">{article.excerpt}</p>}
       </div>
     </Link>
   );
