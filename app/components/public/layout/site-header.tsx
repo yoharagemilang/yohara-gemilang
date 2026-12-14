@@ -24,7 +24,7 @@ export function SiteHeader({ site }: { site: SiteInfo }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Menu tertutup setelah berpindah halaman
+  // Cadangan: menu juga tertutup bila halaman berganti lewat cara lain (tombol kembali, tautan di luar menu)
   useEffect(() => setOpen(false), [pathname]);
 
   return (
@@ -43,7 +43,10 @@ export function SiteHeader({ site }: { site: SiteInfo }) {
             <SheetTrigger aria-label="Buka menu" className={iconBtn}>
               <Menu className="size-6" strokeWidth={1.5} />
             </SheetTrigger>
-            <SheetContent showCloseButton={false} className="fixed inset-y-0 right-0 z-60 flex h-full w-[min(400px,100%)] flex-col gap-0 border-0 bg-white px-7 pt-6 pb-8 shadow-xl transition duration-300 ease-out">
+            <SheetContent
+              showCloseButton={false}
+              className="fixed inset-y-0 right-0 z-60 flex h-full w-[min(400px,100%)] flex-col gap-0 border-0 bg-white px-7 pt-6 pb-8 shadow-xl transition-transform duration-600 ease-[cubic-bezier(0.32,0.72,0,1)] data-ending-style:duration-400 data-starting-style:opacity-100 data-ending-style:opacity-100 data-[side=right]:data-starting-style:translate-x-full data-[side=right]:data-ending-style:translate-x-full motion-reduce:transition-none"
+            >
               <div className="flex h-11.5 items-center justify-between">
                 <SheetTitle className="text-[0.95rem] font-semibold text-mute">Menu</SheetTitle>
                 <SheetClose aria-label="Tutup menu" className={iconBtn}>
@@ -62,6 +65,7 @@ export function SiteHeader({ site }: { site: SiteInfo }) {
                     key={item.to}
                     to={item.to}
                     end={item.to === '/'}
+                    onClick={() => setOpen(false)}
                     className={({ isActive }) => cn('border-b border-line py-4.5 text-[1.3rem] font-semibold transition-colors hover:text-brand', isActive && 'text-brand')}
                   >
                     {item.label}
@@ -72,7 +76,7 @@ export function SiteHeader({ site }: { site: SiteInfo }) {
               <div className="grid gap-1 pt-6 text-[0.9rem] text-mute">
                 {site.phone ? <b className="font-semibold text-ink">{site.phone}</b> : null}
                 {site.email ? <span>{site.email}</span> : null}
-                <Link prefetch="viewport" to="/kontak" className={cta('red', 'mt-4')}>
+                <Link prefetch="viewport" to="/kontak" onClick={() => setOpen(false)} className={cta('red', 'mt-4')}>
                   Konsultasi gratis
                 </Link>
               </div>
