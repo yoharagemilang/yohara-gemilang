@@ -56,7 +56,7 @@ export async function getHomeData() {
     db.article.findMany({
       where: { status: 'PUBLISHED' },
       orderBy: { publishedAt: 'desc' },
-      take: 3,
+      take: 4,
       select: {
         id: true,
         slug: true,

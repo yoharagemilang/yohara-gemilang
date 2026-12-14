@@ -9,7 +9,7 @@ import type { HomeData } from '~/services/public/home.server';
 
 export function ArticlesSection({ articles }: { articles: HomeData['articles'] }) {
   if (articles.length === 0) return null;
-  const [main, ...side] = articles.slice(0, 3);
+  const [main, ...side] = articles.slice(0, 4);
   return (
     <section className="bg-soft py-20 md:py-28">
       <Container>
