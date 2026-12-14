@@ -11,7 +11,7 @@ import { cldUrl, cldVideoSources, useCloudName } from '~/lib/cloudinary-url';
 import { cn } from '~/lib/utils';
 import type { HeroSlideView } from '~/services/public/home.server';
 
-const IMAGE_MS = 5500;
+const IMAGE_MS = 4000;
 const ctrl = 'size-9 rounded-lg bg-white/15 text-white backdrop-blur-sm hover:bg-white/30 hover:text-white';
 
 function SlideVideo({ slide, active, playing, loop, onEnded }: { slide: HeroSlideView; active: boolean; playing: boolean; loop: boolean; onEnded: () => void }) {
@@ -48,7 +48,7 @@ function SlideVideo({ slide, active, playing, loop, onEnded }: { slide: HeroSlid
   );
 }
 
-export function HeroCarousel({ slides }: { slides: HeroSlideView[] }) {
+export function HeroCarousel({ slides, className }: { slides: HeroSlideView[]; className?: string }) {
   const n = slides.length;
   const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
@@ -87,7 +87,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlideView[] }) {
       onMouseLeave={() => setInteracting(false)}
       onFocusCapture={() => setInteracting(true)}
       onBlurCapture={() => setInteracting(false)}
-      className="relative aspect-4/3 overflow-hidden rounded-xl bg-linear-to-br from-[#2b2b2b] to-[#141414] md:aspect-21/9"
+      className={cn('relative aspect-4/3 overflow-hidden rounded-xl bg-linear-to-br from-[#2b2b2b] to-[#141414] md:aspect-21/9', className)}
     >
       {slides.map((s, i) =>
         seen.has(i) ? (
@@ -108,7 +108,9 @@ export function HeroCarousel({ slides }: { slides: HeroSlideView[] }) {
         ) : null,
       )}
 
-      {caption && (caption.captionTitle || caption.captionMeta || n > 1) ? <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-black/55 to-transparent" /> : null}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-black/15" />
+
+      {caption && (caption.captionTitle || caption.captionMeta || n > 1) ? <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black/70 via-black/25 to-transparent" /> : null}
 
       {caption && (caption.captionTitle || caption.captionMeta) ? (
         <div className="absolute right-5 bottom-5 left-5 flex flex-col text-[0.84rem] text-white md:right-auto md:max-w-[60%]">
