@@ -1,37 +1,22 @@
 // app/components/public/about/about-story.tsx
-// Cerita perusahaan. Kolom kiri memuat tahun berdiri, kolom kanan isi dari editor teks kaya.
-import { Reveal } from '../shared/reveal';
-import { Prose } from '../shared/prose';
-import { Eyebrow, Section, h2Class } from '../shared/section';
+// Cerita perusahaan: judul di atas, isi editor mengalir dua kolom di layar lebar.
 import type { AboutData } from '~/services/public/about.server';
+import { Prose } from '../shared/prose';
+import { Reveal } from '../shared/reveal';
+import { Container } from '../shared/section';
 
 export function AboutStory({ about }: { about: AboutData['about'] }) {
   if (!about.contentHtml) return null;
   return (
-    <Section>
-      <div className="grid gap-9 min-[900px]:grid-cols-[0.8fr_1.2fr] min-[900px]:gap-22">
+    <section className="bg-soft py-20 md:py-28">
+      <Container>
         <Reveal>
-          <Eyebrow>Cerita kami</Eyebrow>
-          <h2 className={h2Class}>Perjalanan kami</h2>
-          {about.foundedYear ? (
-            <dl className="mt-8 grid max-w-xs grid-cols-2 gap-6 border-t border-line pt-6">
-              <div>
-                <dt className="text-[0.8rem] text-mute">Berdiri sejak</dt>
-                <dd className="mt-1 text-2xl font-semibold tracking-[-0.02em]">{about.foundedYear}</dd>
-              </div>
-              {about.yearsActive ? (
-                <div>
-                  <dt className="text-[0.8rem] text-mute">Pengalaman</dt>
-                  <dd className="mt-1 text-2xl font-semibold tracking-[-0.02em]">{about.yearsActive} tahun</dd>
-                </div>
-              ) : null}
-            </dl>
-          ) : null}
+          <h2 className="mb-10 text-[clamp(1.6rem,3vw,2.3rem)] leading-[1.2] font-semibold text-balance md:mb-12">Perjalanan kami</h2>
         </Reveal>
         <Reveal delay={0.1}>
-          <Prose html={about.contentHtml} />
+          <Prose html={about.contentHtml} className="max-w-none lg:columns-2 lg:gap-16 [&_h2]:break-after-avoid [&_img]:break-inside-avoid [&_ul]:break-inside-avoid" />
         </Reveal>
-      </div>
-    </Section>
+      </Container>
+    </section>
   );
 }
