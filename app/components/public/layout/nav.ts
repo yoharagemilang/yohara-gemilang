@@ -1,4 +1,4 @@
-// app/components/public/nav.ts
+// app/components/public/layout/nav.ts
 // Satu sumber untuk menu navbar dan footer. Setiap alamat di sini punya halaman sendiri.
 export const publicNav = [
   { to: '/', label: 'Beranda' },

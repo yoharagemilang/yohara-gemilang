@@ -4,17 +4,23 @@ import { Link } from 'react-router';
 
 import { cn } from '~/lib/utils';
 
-const chip = 'rounded-md border px-4 py-2 text-[0.88rem] font-medium transition-colors';
-
 export function ArticleFilter({ categories, active }: { categories: string[]; active: string | null }) {
   if (categories.length === 0) return null;
   const items = [{ key: '', label: 'Semua', to: '/artikel' }].concat(categories.map((c) => ({ key: c, label: c, to: `/artikel?kategori=${encodeURIComponent(c)}` })));
   return (
-    <nav aria-label="Filter kategori" className="flex flex-wrap gap-2">
+    <nav aria-label="Filter kategori" className="-mx-3 flex flex-wrap gap-x-1 gap-y-1">
       {items.map((f) => {
         const on = (active ?? '') === f.key;
         return (
-          <Link key={f.key || 'all'} to={f.to} aria-current={on ? 'true' : undefined} className={cn(chip, on ? 'border-ink bg-ink text-white' : 'border-line hover:border-ink')}>
+          <Link
+            key={f.key || 'all'}
+            to={f.to}
+            aria-current={on ? 'true' : undefined}
+            className={cn(
+              'inline-flex min-h-11 items-center rounded-lg px-4 text-[0.95rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
+              on ? 'bg-ink text-white' : 'text-mute hover:bg-soft hover:text-ink',
+            )}
+          >
             {f.label}
           </Link>
         );

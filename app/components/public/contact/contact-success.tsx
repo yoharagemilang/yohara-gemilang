@@ -10,10 +10,10 @@ import type { SiteInfo } from '~/services/site.server';
 export function ContactSuccess({ site, name, eventType, confirmed, onReset }: { site: SiteInfo; name: string; eventType: string; confirmed: boolean; onReset: () => void }) {
   return (
     <div role="status" className="py-4 text-center md:py-10">
-      <span className="mx-auto mb-6 grid size-14 place-items-center rounded-full bg-soft text-brand">
+      <span className="mx-auto mb-6 grid size-14 place-items-center rounded-full bg-white text-brand">
         <CircleCheck aria-hidden className="size-7" strokeWidth={1.5} />
       </span>
-      <h2 className="text-[1.6rem] leading-[1.2] font-semibold tracking-[-0.02em]">Pesan terkirim</h2>
+      <h2 className="text-[1.6rem] leading-[1.2] font-semibold">Pesan terkirim</h2>
       <p className="mx-auto mt-3 max-w-[46ch] text-mute">
         Terima kasih, {name}. Tim kami akan menghubungi Anda lewat WhatsApp
         {site.openingHours ? ` pada jam kerja (${site.openingHours})` : ''}.{confirmed ? ' Kami juga mengirim konfirmasi ke email Anda.' : ''}

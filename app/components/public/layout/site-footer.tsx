@@ -2,11 +2,11 @@
 import { Link } from 'react-router';
 
 import type { SiteInfo } from '~/services/site.server';
-import { DEFAULT_TAGLINE, legalNav, publicNav } from './nav';
 import { Container } from '../shared/section';
+import { DEFAULT_TAGLINE, legalNav, publicNav } from './nav';
 
-const linkClass = 'transition-colors hover:text-white';
-const colTitle = 'mb-5 text-xs font-semibold tracking-[0.14em] text-white uppercase';
+const linkClass = 'inline-flex min-h-8 items-center rounded-sm transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+const colTitle = 'mb-4 text-[0.95rem] font-semibold text-white';
 
 export function SiteFooter({ site }: { site: SiteInfo }) {
   const social = [
@@ -21,11 +21,17 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
         <div className="grid gap-12 border-b border-white/15 pb-14 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
           <div>
             <img src="/logo-all-light.png" alt={site.companyName} width={560} height={233} loading="lazy" className="block h-auto w-full max-w-68" />
-            <p className="mt-5 max-w-[34ch] text-[0.92rem]">{site.tagline || DEFAULT_TAGLINE}</p>
+            <p className="mt-5 max-w-[34ch] text-[0.95rem]">{site.tagline || DEFAULT_TAGLINE}</p>
             {social.length > 0 ? (
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-x-6">
                 {social.map((s) => (
-                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="rounded-md border border-white/20 px-3.5 py-2 text-[0.84rem] transition-colors hover:bg-white hover:text-ink">
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center text-[0.92rem] font-medium text-white underline decoration-white/30 decoration-2 underline-offset-[7px] transition-colors hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  >
                     {s.label}
                   </a>
                 ))}
@@ -35,7 +41,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
 
           <div>
             <h2 className={colTitle}>Navigasi</h2>
-            <ul className="grid gap-3 text-[0.92rem]">
+            <ul className="grid gap-1 text-[0.95rem]">
               {publicNav.map((item) => (
                 <li key={item.to}>
                   <Link prefetch="viewport" to={item.to} className={linkClass}>
@@ -48,17 +54,19 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
 
           <div>
             <h2 className={colTitle}>Layanan</h2>
-            <ul className="grid gap-3 text-[0.92rem]">
+            <ul className="grid gap-1 text-[0.95rem]">
               {site.serviceNames.map((name) => (
-                <li key={name}>{name}</li>
+                <li key={name} className="py-1">
+                  {name}
+                </li>
               ))}
             </ul>
           </div>
 
           <div>
             <h2 className={colTitle}>Kontak</h2>
-            <ul className="grid gap-3 text-[0.92rem]">
-              {site.address ? <li>{site.address}</li> : null}
+            <ul className="grid gap-1 text-[0.95rem]">
+              {site.address ? <li className="py-1">{site.address}</li> : null}
               {site.phone ? (
                 <li>
                   <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} className={linkClass}>
@@ -73,16 +81,16 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
                   </a>
                 </li>
               ) : null}
-              {site.openingHours ? <li>{site.openingHours}</li> : null}
+              {site.openingHours ? <li className="py-1">{site.openingHours}</li> : null}
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-wrap justify-between gap-4 pt-7 text-[0.84rem]">
-          <span>
+        <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 pt-6 text-[0.88rem]">
+          <span className="py-1.5">
             &copy; {new Date().getFullYear()} {site.companyName}. Hak cipta dilindungi.
           </span>
-          <nav aria-label="Legal" className="flex flex-wrap gap-6">
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-6">
             {legalNav.map((item) => (
               <Link prefetch="viewport" key={item.to} to={item.to} className={linkClass}>
                 {item.label}

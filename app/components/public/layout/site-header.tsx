@@ -7,8 +7,10 @@ import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTri
 import { cn } from '~/lib/utils';
 import type { SiteInfo } from '~/services/site.server';
 import { cta } from '../shared/cta';
-import { publicNav } from './nav';
 import { Container } from '../shared/section';
+import { publicNav } from './nav';
+
+const iconBtn = 'grid size-11.5 place-items-center rounded-lg transition-colors hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand';
 
 export function SiteHeader({ site }: { site: SiteInfo }) {
   const [scrolled, setScrolled] = useState(false);
@@ -38,27 +40,21 @@ export function SiteHeader({ site }: { site: SiteInfo }) {
           </Link>
 
           <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger
-              aria-label="Buka menu"
-              className="grid size-11.5 place-items-center rounded-lg border border-line transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand"
-            >
-              <Menu className="size-5" strokeWidth={1.5} />
+            <SheetTrigger aria-label="Buka menu" className={iconBtn}>
+              <Menu className="size-6" strokeWidth={1.5} />
             </SheetTrigger>
             <SheetContent showCloseButton={false} className="fixed inset-y-0 right-0 z-60 flex h-full w-[min(400px,100%)] flex-col gap-0 border-0 bg-white px-7 pt-6 pb-8 shadow-xl transition duration-300 ease-out">
               <div className="flex h-11.5 items-center justify-between">
-                <SheetTitle className="text-xs font-semibold tracking-[0.14em] text-mute uppercase">Menu</SheetTitle>
-                <SheetClose
-                  aria-label="Tutup menu"
-                  className="grid size-11.5 place-items-center rounded-lg border border-line transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand"
-                >
-                  <X className="size-4" strokeWidth={1.6} />
+                <SheetTitle className="text-[0.95rem] font-semibold text-mute">Menu</SheetTitle>
+                <SheetClose aria-label="Tutup menu" className={iconBtn}>
+                  <X className="size-5" strokeWidth={1.6} />
                 </SheetClose>
               </div>
               <SheetDescription className="sr-only">Navigasi situs {site.companyName}</SheetDescription>
 
               <nav
                 aria-label="Menu utama"
-                className="flex flex-1 flex-col overflow-y-auto overscroll-contain pt-7 scrollbar-thin [scrollbar-color:transparent_transparent] hover:[scrollbar-color:#d3d1cc_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-transparent hover:[&::-webkit-scrollbar-thumb]:bg-[#d3d1cc]"
+                className="flex flex-1 flex-col overflow-y-auto overscroll-contain pt-5 scrollbar-thin [scrollbar-color:transparent_transparent] hover:[scrollbar-color:#d3d1cc_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-transparent hover:[&::-webkit-scrollbar-thumb]:bg-[#d3d1cc]"
               >
                 {publicNav.map((item) => (
                   <NavLink
@@ -66,7 +62,7 @@ export function SiteHeader({ site }: { site: SiteInfo }) {
                     key={item.to}
                     to={item.to}
                     end={item.to === '/'}
-                    className={({ isActive }) => cn('border-b border-line py-4.5 text-[1.3rem] font-semibold tracking-[-0.01em] transition-colors hover:text-brand', isActive && 'text-brand')}
+                    className={({ isActive }) => cn('border-b border-line py-4.5 text-[1.3rem] font-semibold transition-colors hover:text-brand', isActive && 'text-brand')}
                   >
                     {item.label}
                   </NavLink>

@@ -3,7 +3,7 @@
 // action menerima formulir (validasi, simpan, kirim email).
 import { ContactSection } from '~/components/public/contact/contact-section';
 import { useSite } from '~/components/public/layout/use-site';
-import { PageHeader } from '~/components/public/shared/section';
+import { PageHero } from '~/components/public/shared/page-hero';
 import { publicHeaders } from '~/lib/public-headers';
 import { contactSchema, type ContactResult } from '~/schemas/contact';
 import { fieldErrors, firstErrors } from '~/schemas/common';
@@ -77,7 +77,7 @@ export default function Kontak({ loaderData }: Route.ComponentProps) {
   const site = useSite();
   return (
     <>
-      <PageHeader eyebrow="Kontak" title="Hubungi kami" description="Ceritakan rencana acara Anda, kami bantu dari sini." />
+      <PageHero title="Hubungi kami" description="Ceritakan rencana acara Anda, kami bantu dari sini." />
       {site ? <ContactSection site={site} eventTypes={loaderData.eventTypes} /> : null}
     </>
   );

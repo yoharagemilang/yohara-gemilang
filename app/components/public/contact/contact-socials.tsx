@@ -11,9 +11,15 @@ export function ContactSocials({ site }: { site: SiteInfo }) {
   return (
     <div className="mt-6">
       <p className="text-[0.8rem] text-mute">Ikuti kami</p>
-      <div className="mt-2.5 flex flex-wrap gap-2">
+      <div className="mt-1 flex flex-wrap gap-x-7">
         {socials.map((s) => (
-          <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="rounded-md border border-line px-3.5 py-2 text-[0.85rem] transition-colors hover:border-ink hover:bg-ink hover:text-white">
+          <a
+            key={s.label}
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center text-[0.95rem] font-semibold underline decoration-line decoration-2 underline-offset-[7px] transition-colors hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+          >
             {s.label}
           </a>
         ))}
