@@ -16,9 +16,9 @@ export type HeroSlideView = PublicMedia & {
 
 const fallbackHero = {
   eyebrow: 'Event Organizer',
-  heading: 'Acara korporat, pernikahan, dan konser yang',
-  headingAccent: 'berjalan sesuai rencana.',
-  description: 'Kami mengurus konsep, anggaran, vendor, dan pelaksanaan di lokasi. Anda cukup menentukan tanggal dan tujuan acaranya.',
+  heading: 'Dari Sebuah Ide,',
+  headingAccent: 'Menjadi Sebuah Karya.',
+  description: 'Mitra profesional dalam perencanaan, pengembangan konsep, produksi, dan penyelenggaraan event yang mengedepankan kualitas, inovasi, serta kesempurnaan dalam setiap detail.',
   primaryLabel: 'Konsultasi gratis',
   primaryHref: '/kontak',
   secondaryLabel: 'Lihat portofolio' as string | null,

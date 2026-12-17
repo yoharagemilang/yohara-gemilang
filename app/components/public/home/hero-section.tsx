@@ -1,5 +1,5 @@
 // app/components/public/home/hero-section.tsx
-// Hero: judul di kiri, deskripsi dan tombol di kanan, lalu carousel selebar halaman di bawahnya. Titik di akhir judul dibuang saat render.
+// Hero satu layar: carousel sebagai latar penuh, judul dan deskripsi di atasnya. Titik di akhir judul dibuang saat render.
 import { SmartLink } from '../shared/smart-link';
 import { cta } from '../shared/cta';
 import { Container } from '../shared/section';
@@ -12,33 +12,33 @@ export function HeroSection({ hero }: { hero: HomeData['hero'] }) {
   const accent = trimDot(hero.headingAccent ?? '');
   const heading = accent ? hero.heading : trimDot(hero.heading);
   return (
-    <section className="pt-28 pb-16 md:pt-32 md:pb-24">
-      <Container>
-        <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-16">
-          <h1 className="text-[clamp(2.1rem,4.6vw,3.6rem)] leading-[1.1] font-semibold text-balance lg:col-span-7">
+    <section className="relative isolate min-h-svh bg-[#141414]">
+      <HeroCarousel slides={hero.slides} variant="full" />
+      <Container className="pointer-events-none relative z-10 flex min-h-svh items-end pt-32 pb-24 md:pb-28">
+        <div className="pointer-events-auto max-w-4xl text-white">
+          <h1 className="text-[clamp(2.1rem,5vw,4.2rem)] leading-[1.08] font-semibold text-balance">
             {heading}
-            {accent ? ' ' : null}
-            {accent ? <span className="text-brand">{accent}</span> : null}
+            {accent ? (
+              <>
+                <br />
+                {accent}
+              </>
+            ) : null}
           </h1>
-          <div className="lg:col-span-5 lg:pb-1.5">
-            <p className="max-w-[44ch] text-[1.08rem] text-mute">{hero.description}</p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
-              <SmartLink href={hero.primaryHref} className={cta('red', 'whitespace-nowrap')}>
-                {hero.primaryLabel}
+          <p className="mt-6 max-w-[56ch] text-[1.02rem] leading-relaxed text-white/85 md:text-[1.12rem]">{hero.description}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <SmartLink href={hero.primaryHref} className={cta('red', 'whitespace-nowrap')}>
+              {hero.primaryLabel}
+            </SmartLink>
+            {hero.secondaryLabel && hero.secondaryHref ? (
+              <SmartLink
+                href={hero.secondaryHref}
+                className="inline-flex min-h-11 items-center text-[0.95rem] font-semibold whitespace-nowrap text-white underline decoration-white/40 decoration-2 underline-offset-[7px] transition-colors hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                {hero.secondaryLabel}
               </SmartLink>
-              {hero.secondaryLabel && hero.secondaryHref ? (
-                <SmartLink
-                  href={hero.secondaryHref}
-                  className="inline-flex min-h-11 items-center text-[0.95rem] font-semibold whitespace-nowrap underline decoration-line decoration-2 underline-offset-[7px] transition-colors hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-                >
-                  {hero.secondaryLabel}
-                </SmartLink>
-              ) : null}
-            </div>
+            ) : null}
           </div>
-        </div>
-        <div className="mt-10 md:mt-14">
-          <HeroCarousel slides={hero.slides} className="md:aspect-auto md:h-[clamp(24rem,66svh,38rem)]" />
         </div>
       </Container>
     </section>
