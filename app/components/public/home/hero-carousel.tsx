@@ -110,8 +110,8 @@ export function HeroCarousel({ slides, className, variant = 'box' }: { slides: H
             aria-hidden={i !== index}
             className={cn(
               'absolute inset-0',
-              i === index && 'translate-x-0 transition-transform duration-[900ms] ease-[cubic-bezier(0.77,0,0.18,1)] motion-reduce:transition-none',
-              i === prev && 'pointer-events-none -translate-x-full transition-transform duration-[900ms] ease-[cubic-bezier(0.77,0,0.18,1)] motion-reduce:transition-none',
+              i === index && 'translate-x-0 transition-transform duration-900 ease-[cubic-bezier(0.77,0,0.18,1)] motion-reduce:transition-none',
+              i === prev && 'pointer-events-none -translate-x-full transition-transform duration-900 ease-[cubic-bezier(0.77,0,0.18,1)] motion-reduce:transition-none',
               i !== index && i !== prev && 'pointer-events-none translate-x-full',
             )}
           >
@@ -152,7 +152,7 @@ export function HeroCarousel({ slides, className, variant = 'box' }: { slides: H
               aria-label={`Ke slide ${i + 1}`}
               aria-current={i === index || undefined}
               onClick={() => go(i)}
-              className="group grid h-11 place-items-center px-1.5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+              className="group grid h-11 place-items-center px-1.5 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
             >
               <span className={cn('block h-1.5 rounded-full bg-white transition-all duration-300 motion-reduce:transition-none', i === index ? 'w-6 opacity-100' : 'w-1.5 opacity-50 group-hover:opacity-80')} />
             </button>

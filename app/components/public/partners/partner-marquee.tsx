@@ -12,14 +12,14 @@ const MAX_FLICK = 1200;
 
 function Item({ partner }: { partner: PartnerItem }) {
   return (
-    <span className="group/logo flex items-center px-10 text-xl font-bold tracking-[-0.01em] whitespace-nowrap text-[#767570] transition-colors duration-300 group-hover/logo:text-ink">
+    <span className="group/logo flex items-center px-8 text-xl font-bold tracking-[-0.01em] whitespace-nowrap text-[#767570] transition-colors duration-300 group-hover/logo:text-ink">
       {partner.logo ? (
         <CldImage
           media={partner.logo}
           alt={partner.name}
           widths={[160, 320]}
-          sizes="150px"
-          className="h-9 w-auto max-w-37.5 object-contain transition duration-300 [@media(hover:hover)]:opacity-60 [@media(hover:hover)]:grayscale [@media(hover:hover)]:group-hover/logo:opacity-100 [@media(hover:hover)]:group-hover/logo:grayscale-0"
+          sizes="104px"
+          className="h-auto max-h-14 w-26 object-contain transition duration-300 [@media(hover:hover)]:opacity-60 [@media(hover:hover)]:grayscale [@media(hover:hover)]:group-hover/logo:opacity-100 [@media(hover:hover)]:group-hover/logo:grayscale-0"
         />
       ) : (
         partner.name

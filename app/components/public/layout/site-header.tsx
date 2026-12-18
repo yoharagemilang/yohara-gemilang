@@ -10,7 +10,6 @@ import { cta } from '../shared/cta';
 import { Container } from '../shared/section';
 import { publicNav } from './nav';
 
-const logo = 'col-start-1 row-start-1 h-12 w-auto transition-opacity duration-300 md:h-16';
 const iconBtn = 'grid size-11.5 place-items-center rounded-lg transition-colors hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand';
 
 export function SiteHeader({ site }: { site: SiteInfo }) {
@@ -33,9 +32,15 @@ export function SiteHeader({ site }: { site: SiteInfo }) {
   return (
     <header className={cn('fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300', overHero ? 'border-transparent bg-transparent' : cn('bg-white/95 backdrop-blur-md', scrolled ? 'border-line' : 'border-transparent'))}>
       <Container className="flex h-18 items-center justify-between md:h-24">
-        <Link prefetch="viewport" to="/" aria-label={`${site.companyName}, ke beranda`} className="grid items-center justify-items-start">
-          <img src="/logo-yg.png" alt="" width={560} height={232} fetchPriority="high" className={cn(logo, overHero && 'opacity-0')} />
-          <img src="/logo-yg-light.png" alt="" aria-hidden="true" width={560} height={232} className={cn(logo, !overHero && 'opacity-0')} />
+        <Link prefetch="viewport" to="/" aria-label={`${site.companyName}, ke beranda`} className="flex items-center">
+          <img
+            src="/logo-yg.png"
+            alt=""
+            width={560}
+            height={232}
+            fetchPriority="high"
+            className={cn('h-12 w-auto transition-[filter] duration-300 md:h-16', overHero ? 'filter-[brightness(0)_invert(1)]' : 'filter-[brightness(1)_invert(0)]')}
+          />
         </Link>
 
         <div className="flex items-center gap-3">
