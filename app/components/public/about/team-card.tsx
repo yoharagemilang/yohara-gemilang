@@ -54,7 +54,7 @@ export function TeamCard({ member, landscape, full }: { member: TeamMemberView; 
   return (
     <article className="group">
       <Photo member={member} />
-      <div className="relative mx-2 -mt-10 rounded-lg bg-white p-3.5 shadow-[0_14px_30px_-14px_rgba(18,18,18,0.38)] ring-1 ring-ink/5 sm:mx-3 sm:p-4">
+      <div className="relative mx-2 -mt-4 rounded-lg bg-white p-3.5 shadow-[0_14px_30px_-14px_rgba(18,18,18,0.38)] ring-1 ring-ink/5 sm:mx-3 sm:p-4">
         <h3 className="text-[1rem] leading-tight font-bold sm:text-[1.1rem]">{member.name}</h3>
         <p className="mt-1 text-[0.82rem] font-semibold text-brand sm:text-[0.88rem]">{member.position}</p>
         {member.bio ? <p className="mt-2.5 text-[0.82rem] leading-normal text-mute sm:text-[0.88rem]">{member.bio}</p> : null}
