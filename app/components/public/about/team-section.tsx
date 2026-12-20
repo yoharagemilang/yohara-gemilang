@@ -1,5 +1,5 @@
 // app/components/public/about/team-section.tsx
-// Tiap kelompok punya section sendiri, latarnya selang-seling. Leadership dan Core team berfoto potret, Our team berfoto landscape tanpa teks.
+// Tiap kelompok punya section sendiri, latarnya selang-seling. Leadership dan Core team berfoto potret, Our team berisi foto tim landscape tanpa teks.
 import { TEAM_GROUPS, TEAM_GROUP_LABEL, type TeamGroup } from '~/lib/team-groups';
 import type { AboutData } from '~/services/public/about.server';
 import { cn } from '~/lib/utils';
@@ -21,7 +21,7 @@ function gridClass(group: TeamGroup, count: number) {
     if (count === 2) return 'max-w-3xl grid-cols-2 gap-x-8 gap-y-12';
     return count === 3 ? 'grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 sm:gap-x-8 sm:[&>*:nth-child(2)]:mt-14' : 'grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4 lg:[&>*:nth-child(even)]:mt-14';
   }
-  return 'grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3';
+  return count === 1 ? '' : 'gap-6 sm:grid-cols-2';
 }
 
 function GroupSection({ group, members, soft }: { group: TeamGroup; members: Members; soft: boolean }) {
@@ -34,7 +34,7 @@ function GroupSection({ group, members, soft }: { group: TeamGroup; members: Mem
         <div className={cn('grid', gridClass(group, members.length))}>
           {members.map((m, i) => (
             <Reveal key={m.id} delay={(i % 4) * 0.08}>
-              <TeamCard member={m} landscape={group === 'TEAM'} />
+              <TeamCard member={m} landscape={group === 'TEAM'} full={members.length === 1} />
             </Reveal>
           ))}
         </div>

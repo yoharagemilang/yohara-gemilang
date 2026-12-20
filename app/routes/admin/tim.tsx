@@ -116,7 +116,7 @@ type Submit = (values: Record<string, string>) => void;
 const GROUP_HINT: Record<TeamGroup, string> = {
   LEADERSHIP: 'Tampil paling besar dengan profil lengkap. Gunakan foto potret 9:16.',
   CORE: 'Tampil sedang dengan profil singkat. Gunakan foto potret 9:16.',
-  TEAM: 'Tampil kecil, hanya foto tanpa nama dan jabatan. Gunakan foto landscape.',
+  TEAM: 'Foto tim besar, tampil lebar tanpa teks. Gunakan foto landscape 3:2.',
 };
 
 export default function AdminTim({ loaderData }: Route.ComponentProps) {
@@ -272,45 +272,48 @@ function MemberDialog({ editing, onClose, fetcher }: { editing: Editing; onClose
             <ImageUploader
               name="photoId"
               label="Foto"
-              description={landscape ? 'Foto landscape 4:3. Wajah di tengah gambar' : 'Foto potret 9:16. Wajah di tengah gambar'}
+              description={landscape ? 'Foto tim landscape 3:2. Semua orang di tengah gambar' : 'Foto potret 9:16. Wajah di tengah gambar'}
               value={photo}
               onChange={setPhoto}
               orientation="any"
-              aspect={landscape ? 4 / 3 : 9 / 16}
-              previewClassName={landscape ? 'max-w-64' : 'max-w-36'}
+              aspect={landscape ? 3 / 2 : 9 / 16}
+              previewClassName={landscape ? 'max-w-sm' : 'max-w-36'}
               error={errors.photoId}
             />
 
             <Field data-invalid={errors.name ? true : undefined}>
-              <FieldLabel htmlFor="name">Nama</FieldLabel>
+              <FieldLabel htmlFor="name">{landscape ? 'Nama foto' : 'Nama'}</FieldLabel>
               <Input id="name" name="name" defaultValue={current?.name} maxLength={80} aria-invalid={errors.name ? true : undefined} />
+              {landscape ? <FieldDescription>Tidak tampil di situs, hanya sebagai teks alternatif foto. Contoh: Tim Yohara Gemilang 2026.</FieldDescription> : null}
               {errors.name ? <FieldError>{errors.name}</FieldError> : null}
             </Field>
 
-            <Field data-invalid={errors.position ? true : undefined}>
-              <FieldLabel htmlFor="position">Jabatan</FieldLabel>
-              <Input id="position" name="position" defaultValue={current?.position} maxLength={80} aria-invalid={errors.position ? true : undefined} />
-              {errors.position ? <FieldError>{errors.position}</FieldError> : null}
-            </Field>
+            <div className={landscape ? 'hidden' : 'contents'}>
+              <Field data-invalid={errors.position ? true : undefined}>
+                <FieldLabel htmlFor="position">Jabatan</FieldLabel>
+                <Input id="position" name="position" defaultValue={current?.position} maxLength={80} aria-invalid={errors.position ? true : undefined} />
+                {errors.position ? <FieldError>{errors.position}</FieldError> : null}
+              </Field>
 
-            <Field data-invalid={errors.bio ? true : undefined}>
-              <FieldLabel htmlFor="bio">Profil singkat</FieldLabel>
-              <Textarea id="bio" name="bio" defaultValue={current?.bio} rows={4} maxLength={500} aria-invalid={errors.bio ? true : undefined} />
-              <FieldDescription>Opsional, satu atau dua kalimat.</FieldDescription>
-              {errors.bio ? <FieldError>{errors.bio}</FieldError> : null}
-            </Field>
+              <Field data-invalid={errors.bio ? true : undefined}>
+                <FieldLabel htmlFor="bio">Profil singkat</FieldLabel>
+                <Textarea id="bio" name="bio" defaultValue={current?.bio} rows={4} maxLength={500} aria-invalid={errors.bio ? true : undefined} />
+                <FieldDescription>Opsional, satu atau dua kalimat.</FieldDescription>
+                {errors.bio ? <FieldError>{errors.bio}</FieldError> : null}
+              </Field>
 
-            <Field data-invalid={errors.instagramUrl ? true : undefined}>
-              <FieldLabel htmlFor="instagramUrl">Instagram</FieldLabel>
-              <Input id="instagramUrl" name="instagramUrl" type="text" inputMode="url" defaultValue={current?.instagramUrl} placeholder="https://instagram.com/nama" aria-invalid={errors.instagramUrl ? true : undefined} />
-              {errors.instagramUrl ? <FieldError>{errors.instagramUrl}</FieldError> : null}
-            </Field>
+              <Field data-invalid={errors.instagramUrl ? true : undefined}>
+                <FieldLabel htmlFor="instagramUrl">Instagram</FieldLabel>
+                <Input id="instagramUrl" name="instagramUrl" type="text" inputMode="url" defaultValue={current?.instagramUrl} placeholder="https://instagram.com/nama" aria-invalid={errors.instagramUrl ? true : undefined} />
+                {errors.instagramUrl ? <FieldError>{errors.instagramUrl}</FieldError> : null}
+              </Field>
 
-            <Field data-invalid={errors.linkedinUrl ? true : undefined}>
-              <FieldLabel htmlFor="linkedinUrl">LinkedIn</FieldLabel>
-              <Input id="linkedinUrl" name="linkedinUrl" type="text" inputMode="url" defaultValue={current?.linkedinUrl} placeholder="https://linkedin.com/in/nama" aria-invalid={errors.linkedinUrl ? true : undefined} />
-              {errors.linkedinUrl ? <FieldError>{errors.linkedinUrl}</FieldError> : null}
-            </Field>
+              <Field data-invalid={errors.linkedinUrl ? true : undefined}>
+                <FieldLabel htmlFor="linkedinUrl">LinkedIn</FieldLabel>
+                <Input id="linkedinUrl" name="linkedinUrl" type="text" inputMode="url" defaultValue={current?.linkedinUrl} placeholder="https://linkedin.com/in/nama" aria-invalid={errors.linkedinUrl ? true : undefined} />
+                {errors.linkedinUrl ? <FieldError>{errors.linkedinUrl}</FieldError> : null}
+              </Field>
+            </div>
 
             <Field orientation="horizontal">
               <Switch id="isPublished" checked={published} onCheckedChange={setPublished} />

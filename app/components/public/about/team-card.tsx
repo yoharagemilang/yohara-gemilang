@@ -14,16 +14,16 @@ function initials(name: string) {
 
 const socialClass = 'text-[0.85rem] font-medium underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:text-brand hover:decoration-brand';
 
-function Photo({ member, landscape }: { member: TeamMemberView; landscape?: boolean }) {
+function Photo({ member, landscape, full }: { member: TeamMemberView; landscape?: boolean; full?: boolean }) {
   return (
-    <div className={cn('relative overflow-hidden rounded-xl bg-line', landscape ? 'aspect-4/3' : 'aspect-9/16')}>
+    <div className={cn('relative overflow-hidden rounded-xl bg-line', landscape ? 'aspect-3/2' : 'aspect-9/16')}>
       {member.photo ? (
         <CldImage
           media={member.photo}
-          aspect={landscape ? 4 / 3 : 9 / 16}
+          aspect={landscape ? 3 / 2 : 9 / 16}
           gravity="face"
-          widths={landscape ? [360, 540, 720] : [240, 360, 480]}
-          sizes={landscape ? '(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw' : '(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw'}
+          widths={landscape ? [640, 960, 1280, 1800] : [240, 360, 480]}
+          sizes={landscape ? (full ? '(min-width: 1280px) 1120px, 100vw' : '(min-width: 1280px) 550px, (min-width: 640px) 50vw, 100vw') : '(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw'}
           alt={member.name}
           className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
@@ -36,12 +36,12 @@ function Photo({ member, landscape }: { member: TeamMemberView; landscape?: bool
   );
 }
 
-/** landscape: hanya foto mendatar tanpa teks. Selain itu foto potret dengan panel putih yang menimpa bagian bawahnya. */
-export function TeamCard({ member, landscape }: { member: TeamMemberView; landscape?: boolean }) {
+/** landscape: hanya foto tim mendatar tanpa teks (full: selebar kolom konten). Selain itu foto potret dengan panel putih yang menimpa bagian bawahnya. */
+export function TeamCard({ member, landscape, full }: { member: TeamMemberView; landscape?: boolean; full?: boolean }) {
   if (landscape) {
     return (
       <article className="group">
-        <Photo member={member} landscape />
+        <Photo member={member} landscape full={full} />
       </article>
     );
   }
