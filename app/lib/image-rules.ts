@@ -12,8 +12,8 @@ export function isLandscape(width: number, height: number) {
 }
 
 /** Batas video hero. Diperiksa di browser dan diperiksa ulang di server. */
-export const MAX_VIDEO_BYTES = 15 * 1024 * 1024;
-export const MAX_VIDEO_SECONDS = 20;
+export const MAX_VIDEO_BYTES = 50 * 1024 * 1024;
+export const MAX_VIDEO_SECONDS = 30;
 export const MAX_HERO_SLIDES = 5;
 
 export type MediaKindName = 'IMAGE' | 'VIDEO';

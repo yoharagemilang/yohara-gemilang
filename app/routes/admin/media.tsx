@@ -16,12 +16,14 @@ import { Input } from '~/components/ui/input';
 import { Label } from '~/components/ui/label';
 import { Switch } from '~/components/ui/switch';
 import { Progress } from '~/components/ui/progress';
+import { MAX_VIDEO_BYTES, MAX_VIDEO_SECONDS } from '~/lib/image-rules';
 import { ACCEPT_MEDIA, mediaApi } from '~/lib/image.client';
 import type { MediaListItem } from '~/schemas/media';
 import { listMedia, mediaCount } from '~/services/media.server';
 import type { Route } from './+types/media';
 
 const PAGE = 24;
+const VIDEO_MB = Math.round(MAX_VIDEO_BYTES / 1024 / 1024);
 
 export function meta(_: Route.MetaArgs) {
   return [{ title: 'Media | Admin Yohara Gemilang' }];
@@ -93,7 +95,9 @@ export default function AdminMedia({ loaderData }: Route.ComponentProps) {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Media</h1>
-          <p className="mt-1 text-sm text-muted-foreground">{total} file. Gambar diubah ke WebP otomatis. Video maksimal 15 MB dan 20 detik. Bawaan hanya menerima landscape, ideal 16:9.</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {total} file. Gambar diubah ke WebP otomatis. Video maksimal {VIDEO_MB} MB dan {MAX_VIDEO_SECONDS} detik. Bawaan hanya menerima landscape, ideal 16:9.
+          </p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
@@ -126,7 +130,7 @@ export default function AdminMedia({ loaderData }: Route.ComponentProps) {
               <ImageIcon />
             </EmptyMedia>
             <EmptyTitle>Belum ada file</EmptyTitle>
-            <EmptyDescription>Unggah gambar (JPG, PNG, WebP, GIF, SVG, maksimal 10 MB) atau video (MP4, WebM, maksimal 15 MB).</EmptyDescription>
+            <EmptyDescription>Unggah gambar (JPG, PNG, WebP, GIF, SVG, maksimal 10 MB) atau video (MP4, WebM, maksimal {VIDEO_MB} MB).</EmptyDescription>
           </EmptyHeader>
         </Empty>
       ) : (

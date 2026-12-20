@@ -1,6 +1,6 @@
 // app/components/public/home/hero-carousel.tsx
-// Carousel hero: gambar dan video pendek tanpa suara. Slide pertama selalu gambar dan dimuat lebih dulu.
-// Berganti tiap 3 detik dengan geser ke kiri. Berhenti sendiri saat kursor/fokus di atasnya atau untuk pengguna reduced-motion.
+// Carousel hero: gambar dan video pendek. Suara video kecil; kalau browser memblokirnya, video jalan tanpa suara dan tombol suara muncul. Slide pertama selalu gambar dan dimuat lebih dulu.
+// Berganti tiap 3 detik dengan geser ke kiri. Kursor di atasnya tidak menghentikan; hanya fokus keyboard dan pengguna reduced-motion.
 import { useReducedMotion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
@@ -10,16 +10,33 @@ import { cn } from '~/lib/utils';
 import type { HeroSlideView } from '~/services/public/home.server';
 
 const IMAGE_MS = 3000;
+const VOLUME = 0.25;
 
-function SlideVideo({ slide, active, playing, loop, onEnded }: { slide: HeroSlideView; active: boolean; playing: boolean; loop: boolean; onEnded: () => void }) {
+function SoundIcon({ on }: { on: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="size-4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+      {on ? <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /> : <path d="m16 9 5 6m0-6-5 6" />}
+    </svg>
+  );
+}
+
+function SlideVideo({ slide, active, playing, loop, sound, onBlocked, onEnded }: { slide: HeroSlideView; active: boolean; playing: boolean; loop: boolean; sound: boolean; onBlocked: () => void; onEnded: () => void }) {
   const cloud = useCloudName();
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
+    v.volume = VOLUME;
+    v.muted = !sound;
     if (active && playing) {
-      v.play().catch(() => {});
+      v.play().catch(() => {
+        if (v.muted) return;
+        v.muted = true;
+        onBlocked();
+        v.play().catch(() => {});
+      });
       return;
     }
     v.pause();
@@ -29,23 +46,29 @@ function SlideVideo({ slide, active, playing, loop, onEnded }: { slide: HeroSlid
       v.currentTime = 0;
     }, 1000);
     return () => clearTimeout(t);
-  }, [active, playing]);
+  }, [active, playing, sound, onBlocked]);
 
   if (!cloud) return null;
+  const sources = cldVideoSources(cloud, slide.publicId);
   return (
     <video
       ref={ref}
       muted
       playsInline
       loop={loop}
-      preload={active ? 'auto' : 'none'}
+      preload="auto"
+      onCanPlay={() => {
+        const v = ref.current;
+        if (v && active && playing && v.paused) v.play().catch(() => {});
+      }}
       poster={cldUrl(cloud, slide.publicId, { w: 1280, kind: 'VIDEO' })}
       aria-label={slide.alt || undefined}
       onEnded={onEnded}
-      className="absolute inset-0 size-full object-cover"
+      style={{ objectFit: 'cover' }}
+      className="absolute inset-0 h-full w-full min-h-full min-w-full object-cover object-center"
     >
-      {cldVideoSources(cloud, slide.publicId).map((s) => (
-        <source key={s.src} src={s.src} type={s.type} />
+      {sources.map((s, i) => (
+        <source key={s.src} src={s.src} type={s.type} onError={i === sources.length - 1 ? onEnded : undefined} />
       ))}
     </video>
   );
@@ -57,11 +80,15 @@ export function HeroCarousel({ slides, className, variant = 'box' }: { slides: H
   const reduced = useReducedMotion();
   const [pos, setPos] = useState({ index: 0, prev: -1 });
   const { index, prev } = pos;
-  const [interacting, setInteracting] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [wantSound, setWantSound] = useState(true);
+  const [blocked, setBlocked] = useState(false);
+  const sound = wantSound && !blocked;
+  const onBlocked = useCallback(() => setBlocked(true), []);
   // Hanya slide yang sedang dan akan tampil yang dimuat, supaya hemat data
   const [seen, setSeen] = useState<Set<number>>(() => new Set(n > 1 ? [0, 1] : [0]));
 
-  const playing = n > 1 && !interacting && !reduced;
+  const playing = n > 1 && !paused && !reduced;
   const go = useCallback(
     (i: number) =>
       setPos((p) => {
@@ -82,7 +109,9 @@ export function HeroCarousel({ slides, className, variant = 'box' }: { slides: H
     if (!playing) return;
     const s = slides[index];
     // Video lanjut saat selesai diputar (onEnded). Pewaktu ini hanya cadangan kalau video gagal dimuat.
-    const ms = s?.kind === 'VIDEO' ? Math.max(8000, ((s.duration ?? 15) + 2) * 1000) : IMAGE_MS;
+    // Durasi 0 atau kosong berarti Cloudinary tidak membacanya: beri waktu penuh batas video.
+    const known = s?.duration && s.duration > 0 ? s.duration : 30;
+    const ms = s?.kind === 'VIDEO' ? (known + 3) * 1000 : IMAGE_MS;
     const t = setTimeout(() => go(index + 1), ms);
     return () => clearTimeout(t);
   }, [playing, index, slides, go]);
@@ -94,10 +123,8 @@ export function HeroCarousel({ slides, className, variant = 'box' }: { slides: H
       role="region"
       aria-roledescription="carousel"
       aria-label="Foto dan video acara"
-      onMouseEnter={() => setInteracting(true)}
-      onMouseLeave={() => setInteracting(false)}
-      onFocusCapture={() => setInteracting(true)}
-      onBlurCapture={() => setInteracting(false)}
+      onFocusCapture={(e) => setPaused(e.target.matches(':focus-visible'))}
+      onBlurCapture={() => setPaused(false)}
       className={cn('overflow-hidden bg-linear-to-br from-[#2b2b2b] to-[#141414]', full ? 'absolute inset-0' : 'relative aspect-4/3 rounded-xl md:aspect-21/9', className)}
     >
       {slides.map((s, i) =>
@@ -116,7 +143,7 @@ export function HeroCarousel({ slides, className, variant = 'box' }: { slides: H
             )}
           >
             {s.kind === 'VIDEO' ? (
-              <SlideVideo slide={s} active={i === index} playing={playing || (n === 1 && !reduced)} loop={n === 1} onEnded={() => n > 1 && go(index + 1)} />
+              <SlideVideo slide={s} active={i === index} playing={playing || (n === 1 && !reduced)} loop={n === 1} sound={sound} onBlocked={onBlocked} onEnded={() => n > 1 && go(index + 1)} />
             ) : (
               <CldImage media={s} priority={i === 0} widths={full ? [960, 1280, 1800, 2400] : [640, 960, 1280, 1800]} sizes={full ? '100vw' : '(min-width: 1280px) 1120px, 100vw'} className="size-full object-cover" />
             )}
@@ -143,20 +170,39 @@ export function HeroCarousel({ slides, className, variant = 'box' }: { slides: H
         </div>
       ) : null}
 
-      {n > 1 ? (
+      {n > 1 || caption?.kind === 'VIDEO' ? (
         <div className={cn('absolute flex items-center', full ? 'bottom-6 left-3.5 md:right-10 md:bottom-10 md:left-auto' : 'top-4 right-3 md:top-auto md:right-4 md:bottom-4')}>
-          {slides.map((s, i) => (
+          {caption?.kind === 'VIDEO' ? (
             <button
-              key={s.id}
               type="button"
-              aria-label={`Ke slide ${i + 1}`}
-              aria-current={i === index || undefined}
-              onClick={() => go(i)}
-              className="group grid h-11 place-items-center px-1.5 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+              aria-label={sound ? 'Matikan suara video' : 'Nyalakan suara video'}
+              aria-pressed={sound}
+              onClick={() => {
+                setBlocked(false);
+                setWantSound(!sound);
+              }}
+              className="mr-2 grid size-11 place-items-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
             >
-              <span className={cn('block h-1.5 rounded-full bg-white transition-all duration-300 motion-reduce:transition-none', i === index ? 'w-6 opacity-100' : 'w-1.5 opacity-50 group-hover:opacity-80')} />
+              <span className="grid size-9 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-colors hover:bg-black/60">
+                <SoundIcon on={sound} />
+              </span>
             </button>
-          ))}
+          ) : null}
+          {slides.map(
+            (s, i) =>
+              n > 1 && (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-label={`Ke slide ${i + 1}`}
+                  aria-current={i === index || undefined}
+                  onClick={() => go(i)}
+                  className="group grid h-11 place-items-center px-1.5 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+                >
+                  <span className={cn('block h-1.5 rounded-full bg-white transition-all duration-300 motion-reduce:transition-none', i === index ? 'w-6 opacity-100' : 'w-1.5 opacity-50 group-hover:opacity-80')} />
+                </button>
+              ),
+          )}
         </div>
       ) : null}
 

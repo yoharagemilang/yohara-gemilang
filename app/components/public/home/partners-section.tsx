@@ -8,7 +8,8 @@ export function PartnersSection({ partners }: { partners: HomeData['partners'] }
   return (
     <section aria-label="Klien dan mitra" className="border-y border-line py-14">
       <Container>
-        <h2 className="mb-7 text-center text-[0.9rem] font-semibold text-mute">Klien-klien kami</h2>
+        <h2 className="mx-auto max-w-2xl text-balance text-center text-2xl font-bold leading-tight tracking-tight text-ink md:text-3xl">Kami menciptakan pengalaman acara yang tak terlupakan</h2>
+        <p className="mb-8 mt-3 text-center text-[0.9rem] font-semibold text-mute">Dipercaya oleh:</p>
       </Container>
       <PartnerMarquee partners={partners} />
     </section>

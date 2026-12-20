@@ -9,6 +9,7 @@ export const ACCEPT_MEDIA = `${ACCEPT},${ACCEPT_VIDEO}`;
 const ACCEPTED_TYPES = ACCEPT.split(',');
 const VIDEO_TYPES = ACCEPT_VIDEO.split(',');
 const MAX_INPUT_BYTES = 10 * 1024 * 1024;
+const MAX_VIDEO_MB = Math.round(MAX_VIDEO_BYTES / 1024 / 1024);
 const MAX_SIDE = 2000;
 const QUALITY = 0.85;
 
@@ -179,7 +180,7 @@ async function checkVideo(file: File, orientation: Orientation) {
     throw new UploadError('Format video tidak didukung. Gunakan MP4 atau WebM.');
   }
   if (file.size > MAX_VIDEO_BYTES) {
-    throw new UploadError(`Video terlalu besar (${(file.size / 1024 / 1024).toFixed(1)} MB). Maksimal 15 MB.`);
+    throw new UploadError(`Video terlalu besar (${(file.size / 1024 / 1024).toFixed(1)} MB). Maksimal ${MAX_VIDEO_MB} MB.`);
   }
   const meta = await readVideoMeta(file);
   if (!meta) return;

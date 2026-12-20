@@ -54,7 +54,7 @@ export async function action({ request }: Route.ActionArgs) {
     };
 
     if (kind === 'VIDEO') {
-      if (asset.bytes > MAX_VIDEO_BYTES) return reject('Ukuran video melebihi batas 15 MB');
+      if (asset.bytes > MAX_VIDEO_BYTES) return reject(`Ukuran video melebihi batas ${Math.round(MAX_VIDEO_BYTES / 1024 / 1024)} MB`);
       if ((asset.duration ?? 0) > MAX_VIDEO_SECONDS + 1) {
         return reject(`Durasi video melebihi batas ${MAX_VIDEO_SECONDS} detik`);
       }
