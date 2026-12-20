@@ -40,7 +40,7 @@ export function ServiceCard({
         ) : (
           <Icon aria-hidden className="size-8 shrink-0 text-brand transition-transform duration-300 group-hover:-translate-y-0.5 motion-reduce:transition-none" strokeWidth={1.3} />
         )}
-        <H className={cn('font-semibold', large ? 'text-[1.6rem] leading-[1.2]' : 'text-[1.3rem] leading-[1.25]')}>
+        <H className={cn('font-semibold', large ? 'text-[1.6rem] leading-[1.2]' : 'text-[1.3rem] leading-tight')}>
           {href ? (
             <Link
               prefetch="intent"

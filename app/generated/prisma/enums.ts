@@ -32,3 +32,12 @@ export const MessageStatus = {
 } as const
 
 export type MessageStatus = (typeof MessageStatus)[keyof typeof MessageStatus]
+
+
+export const TeamGroup = {
+  LEADERSHIP: 'LEADERSHIP',
+  CORE: 'CORE',
+  TEAM: 'TEAM'
+} as const
+
+export type TeamGroup = (typeof TeamGroup)[keyof typeof TeamGroup]

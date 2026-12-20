@@ -188,6 +188,7 @@ export const TeamMemberScalarFieldEnum = {
   photoId: 'photoId',
   instagramUrl: 'instagramUrl',
   linkedinUrl: 'linkedinUrl',
+  group: 'group',
   sortOrder: 'sortOrder',
   isPublished: 'isPublished',
   createdAt: 'createdAt',

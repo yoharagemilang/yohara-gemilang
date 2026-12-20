@@ -42,6 +42,7 @@ export type TeamMemberMinAggregateOutputType = {
   photoId: string | null
   instagramUrl: string | null
   linkedinUrl: string | null
+  group: $Enums.TeamGroup | null
   sortOrder: number | null
   isPublished: boolean | null
   createdAt: Date | null
@@ -56,6 +57,7 @@ export type TeamMemberMaxAggregateOutputType = {
   photoId: string | null
   instagramUrl: string | null
   linkedinUrl: string | null
+  group: $Enums.TeamGroup | null
   sortOrder: number | null
   isPublished: boolean | null
   createdAt: Date | null
@@ -70,6 +72,7 @@ export type TeamMemberCountAggregateOutputType = {
   photoId: number
   instagramUrl: number
   linkedinUrl: number
+  group: number
   sortOrder: number
   isPublished: number
   createdAt: number
@@ -94,6 +97,7 @@ export type TeamMemberMinAggregateInputType = {
   photoId?: true
   instagramUrl?: true
   linkedinUrl?: true
+  group?: true
   sortOrder?: true
   isPublished?: true
   createdAt?: true
@@ -108,6 +112,7 @@ export type TeamMemberMaxAggregateInputType = {
   photoId?: true
   instagramUrl?: true
   linkedinUrl?: true
+  group?: true
   sortOrder?: true
   isPublished?: true
   createdAt?: true
@@ -122,6 +127,7 @@ export type TeamMemberCountAggregateInputType = {
   photoId?: true
   instagramUrl?: true
   linkedinUrl?: true
+  group?: true
   sortOrder?: true
   isPublished?: true
   createdAt?: true
@@ -223,6 +229,7 @@ export type TeamMemberGroupByOutputType = {
   photoId: string | null
   instagramUrl: string | null
   linkedinUrl: string | null
+  group: $Enums.TeamGroup
   sortOrder: number
   isPublished: boolean
   createdAt: Date
@@ -260,6 +267,7 @@ export type TeamMemberWhereInput = {
   photoId?: Prisma.StringNullableFilter<"TeamMember"> | string | null
   instagramUrl?: Prisma.StringNullableFilter<"TeamMember"> | string | null
   linkedinUrl?: Prisma.StringNullableFilter<"TeamMember"> | string | null
+  group?: Prisma.EnumTeamGroupFilter<"TeamMember"> | $Enums.TeamGroup
   sortOrder?: Prisma.IntFilter<"TeamMember"> | number
   isPublished?: Prisma.BoolFilter<"TeamMember"> | boolean
   createdAt?: Prisma.DateTimeFilter<"TeamMember"> | Date | string
@@ -275,6 +283,7 @@ export type TeamMemberOrderByWithRelationInput = {
   photoId?: Prisma.SortOrderInput | Prisma.SortOrder
   instagramUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   linkedinUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  group?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -293,6 +302,7 @@ export type TeamMemberWhereUniqueInput = Prisma.AtLeast<{
   photoId?: Prisma.StringNullableFilter<"TeamMember"> | string | null
   instagramUrl?: Prisma.StringNullableFilter<"TeamMember"> | string | null
   linkedinUrl?: Prisma.StringNullableFilter<"TeamMember"> | string | null
+  group?: Prisma.EnumTeamGroupFilter<"TeamMember"> | $Enums.TeamGroup
   sortOrder?: Prisma.IntFilter<"TeamMember"> | number
   isPublished?: Prisma.BoolFilter<"TeamMember"> | boolean
   createdAt?: Prisma.DateTimeFilter<"TeamMember"> | Date | string
@@ -308,6 +318,7 @@ export type TeamMemberOrderByWithAggregationInput = {
   photoId?: Prisma.SortOrderInput | Prisma.SortOrder
   instagramUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   linkedinUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  group?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -330,6 +341,7 @@ export type TeamMemberScalarWhereWithAggregatesInput = {
   photoId?: Prisma.StringNullableWithAggregatesFilter<"TeamMember"> | string | null
   instagramUrl?: Prisma.StringNullableWithAggregatesFilter<"TeamMember"> | string | null
   linkedinUrl?: Prisma.StringNullableWithAggregatesFilter<"TeamMember"> | string | null
+  group?: Prisma.EnumTeamGroupWithAggregatesFilter<"TeamMember"> | $Enums.TeamGroup
   sortOrder?: Prisma.IntWithAggregatesFilter<"TeamMember"> | number
   isPublished?: Prisma.BoolWithAggregatesFilter<"TeamMember"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TeamMember"> | Date | string
@@ -343,6 +355,7 @@ export type TeamMemberCreateInput = {
   bio?: string | null
   instagramUrl?: string | null
   linkedinUrl?: string | null
+  group?: $Enums.TeamGroup
   sortOrder?: number
   isPublished?: boolean
   createdAt?: Date | string
@@ -358,6 +371,7 @@ export type TeamMemberUncheckedCreateInput = {
   photoId?: string | null
   instagramUrl?: string | null
   linkedinUrl?: string | null
+  group?: $Enums.TeamGroup
   sortOrder?: number
   isPublished?: boolean
   createdAt?: Date | string
@@ -371,6 +385,7 @@ export type TeamMemberUpdateInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   instagramUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  group?: Prisma.EnumTeamGroupFieldUpdateOperationsInput | $Enums.TeamGroup
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -386,6 +401,7 @@ export type TeamMemberUncheckedUpdateInput = {
   photoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   instagramUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  group?: Prisma.EnumTeamGroupFieldUpdateOperationsInput | $Enums.TeamGroup
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -400,6 +416,7 @@ export type TeamMemberCreateManyInput = {
   photoId?: string | null
   instagramUrl?: string | null
   linkedinUrl?: string | null
+  group?: $Enums.TeamGroup
   sortOrder?: number
   isPublished?: boolean
   createdAt?: Date | string
@@ -413,6 +430,7 @@ export type TeamMemberUpdateManyMutationInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   instagramUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  group?: Prisma.EnumTeamGroupFieldUpdateOperationsInput | $Enums.TeamGroup
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -427,6 +445,7 @@ export type TeamMemberUncheckedUpdateManyInput = {
   photoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   instagramUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  group?: Prisma.EnumTeamGroupFieldUpdateOperationsInput | $Enums.TeamGroup
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -451,6 +470,7 @@ export type TeamMemberCountOrderByAggregateInput = {
   photoId?: Prisma.SortOrder
   instagramUrl?: Prisma.SortOrder
   linkedinUrl?: Prisma.SortOrder
+  group?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -469,6 +489,7 @@ export type TeamMemberMaxOrderByAggregateInput = {
   photoId?: Prisma.SortOrder
   instagramUrl?: Prisma.SortOrder
   linkedinUrl?: Prisma.SortOrder
+  group?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -483,6 +504,7 @@ export type TeamMemberMinOrderByAggregateInput = {
   photoId?: Prisma.SortOrder
   instagramUrl?: Prisma.SortOrder
   linkedinUrl?: Prisma.SortOrder
+  group?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -535,6 +557,10 @@ export type TeamMemberUncheckedUpdateManyWithoutPhotoNestedInput = {
   deleteMany?: Prisma.TeamMemberScalarWhereInput | Prisma.TeamMemberScalarWhereInput[]
 }
 
+export type EnumTeamGroupFieldUpdateOperationsInput = {
+  set?: $Enums.TeamGroup
+}
+
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
@@ -546,6 +572,7 @@ export type TeamMemberCreateWithoutPhotoInput = {
   bio?: string | null
   instagramUrl?: string | null
   linkedinUrl?: string | null
+  group?: $Enums.TeamGroup
   sortOrder?: number
   isPublished?: boolean
   createdAt?: Date | string
@@ -559,6 +586,7 @@ export type TeamMemberUncheckedCreateWithoutPhotoInput = {
   bio?: string | null
   instagramUrl?: string | null
   linkedinUrl?: string | null
+  group?: $Enums.TeamGroup
   sortOrder?: number
   isPublished?: boolean
   createdAt?: Date | string
@@ -602,6 +630,7 @@ export type TeamMemberScalarWhereInput = {
   photoId?: Prisma.StringNullableFilter<"TeamMember"> | string | null
   instagramUrl?: Prisma.StringNullableFilter<"TeamMember"> | string | null
   linkedinUrl?: Prisma.StringNullableFilter<"TeamMember"> | string | null
+  group?: Prisma.EnumTeamGroupFilter<"TeamMember"> | $Enums.TeamGroup
   sortOrder?: Prisma.IntFilter<"TeamMember"> | number
   isPublished?: Prisma.BoolFilter<"TeamMember"> | boolean
   createdAt?: Prisma.DateTimeFilter<"TeamMember"> | Date | string
@@ -615,6 +644,7 @@ export type TeamMemberCreateManyPhotoInput = {
   bio?: string | null
   instagramUrl?: string | null
   linkedinUrl?: string | null
+  group?: $Enums.TeamGroup
   sortOrder?: number
   isPublished?: boolean
   createdAt?: Date | string
@@ -628,6 +658,7 @@ export type TeamMemberUpdateWithoutPhotoInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   instagramUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  group?: Prisma.EnumTeamGroupFieldUpdateOperationsInput | $Enums.TeamGroup
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -641,6 +672,7 @@ export type TeamMemberUncheckedUpdateWithoutPhotoInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   instagramUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  group?: Prisma.EnumTeamGroupFieldUpdateOperationsInput | $Enums.TeamGroup
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -654,6 +686,7 @@ export type TeamMemberUncheckedUpdateManyWithoutPhotoInput = {
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   instagramUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  group?: Prisma.EnumTeamGroupFieldUpdateOperationsInput | $Enums.TeamGroup
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -670,6 +703,7 @@ export type TeamMemberSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   photoId?: boolean
   instagramUrl?: boolean
   linkedinUrl?: boolean
+  group?: boolean
   sortOrder?: boolean
   isPublished?: boolean
   createdAt?: boolean
@@ -685,6 +719,7 @@ export type TeamMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   photoId?: boolean
   instagramUrl?: boolean
   linkedinUrl?: boolean
+  group?: boolean
   sortOrder?: boolean
   isPublished?: boolean
   createdAt?: boolean
@@ -700,6 +735,7 @@ export type TeamMemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   photoId?: boolean
   instagramUrl?: boolean
   linkedinUrl?: boolean
+  group?: boolean
   sortOrder?: boolean
   isPublished?: boolean
   createdAt?: boolean
@@ -715,13 +751,14 @@ export type TeamMemberSelectScalar = {
   photoId?: boolean
   instagramUrl?: boolean
   linkedinUrl?: boolean
+  group?: boolean
   sortOrder?: boolean
   isPublished?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TeamMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "position" | "bio" | "photoId" | "instagramUrl" | "linkedinUrl" | "sortOrder" | "isPublished" | "createdAt" | "updatedAt", ExtArgs["result"]["teamMember"]>
+export type TeamMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "position" | "bio" | "photoId" | "instagramUrl" | "linkedinUrl" | "group" | "sortOrder" | "isPublished" | "createdAt" | "updatedAt", ExtArgs["result"]["teamMember"]>
 export type TeamMemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   photo?: boolean | Prisma.TeamMember$photoArgs<ExtArgs>
 }
@@ -745,6 +782,7 @@ export type $TeamMemberPayload<ExtArgs extends runtime.Types.Extensions.Internal
     photoId: string | null
     instagramUrl: string | null
     linkedinUrl: string | null
+    group: $Enums.TeamGroup
     sortOrder: number
     isPublished: boolean
     createdAt: Date
@@ -1180,6 +1218,7 @@ export interface TeamMemberFieldRefs {
   readonly photoId: Prisma.FieldRef<"TeamMember", 'String'>
   readonly instagramUrl: Prisma.FieldRef<"TeamMember", 'String'>
   readonly linkedinUrl: Prisma.FieldRef<"TeamMember", 'String'>
+  readonly group: Prisma.FieldRef<"TeamMember", 'TeamGroup'>
   readonly sortOrder: Prisma.FieldRef<"TeamMember", 'Int'>
   readonly isPublished: Prisma.FieldRef<"TeamMember", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"TeamMember", 'DateTime'>

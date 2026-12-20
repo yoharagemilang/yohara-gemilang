@@ -24,6 +24,12 @@ enum MessageStatus {
   ARCHIVED
 }
 
+enum TeamGroup {
+  LEADERSHIP
+  CORE
+  TEAM
+}
+
 model Admin {
   id             String   @id @default(cuid())
   email          String   @unique
@@ -138,12 +144,13 @@ model TeamMember {
   photo        Media?   @relation(fields: [photoId], references: [id], onDelete: SetNull)
   instagramUrl String?
   linkedinUrl  String?
+  group        TeamGroup @default(CORE)
   sortOrder    Int      @default(0)
   isPublished  Boolean  @default(true)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  @@index([isPublished, sortOrder])
+  @@index([isPublished, group, sortOrder])
   @@map("team_members")
 }
 

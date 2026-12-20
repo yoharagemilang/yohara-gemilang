@@ -1610,6 +1610,7 @@ export const TeamMemberScalarFieldEnum = {
   photoId: 'photoId',
   instagramUrl: 'instagramUrl',
   linkedinUrl: 'linkedinUrl',
+  group: 'group',
   sortOrder: 'sortOrder',
   isPublished: 'isPublished',
   createdAt: 'createdAt',
@@ -1823,6 +1824,20 @@ export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, '
  * Reference to a field of type 'Float[]'
  */
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TeamGroup'
+ */
+export type EnumTeamGroupFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TeamGroup'>
+    
+
+
+/**
+ * Reference to a field of type 'TeamGroup[]'
+ */
+export type ListEnumTeamGroupFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TeamGroup[]'>
     
 
 

@@ -233,9 +233,26 @@ export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
 }
 
+export type EnumTeamGroupFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeamGroup | Prisma.EnumTeamGroupFieldRefInput<$PrismaModel>
+  in?: $Enums.TeamGroup[] | Prisma.ListEnumTeamGroupFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeamGroup[] | Prisma.ListEnumTeamGroupFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeamGroupFilter<$PrismaModel> | $Enums.TeamGroup
+}
+
 export type BoolFilter<$PrismaModel = never> = {
   equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
   not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
+}
+
+export type EnumTeamGroupWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeamGroup | Prisma.EnumTeamGroupFieldRefInput<$PrismaModel>
+  in?: $Enums.TeamGroup[] | Prisma.ListEnumTeamGroupFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeamGroup[] | Prisma.ListEnumTeamGroupFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeamGroupWithAggregatesFilter<$PrismaModel> | $Enums.TeamGroup
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTeamGroupFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTeamGroupFilter<$PrismaModel>
 }
 
 export type BoolWithAggregatesFilter<$PrismaModel = never> = {
@@ -501,9 +518,26 @@ export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
 }
 
+export type NestedEnumTeamGroupFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeamGroup | Prisma.EnumTeamGroupFieldRefInput<$PrismaModel>
+  in?: $Enums.TeamGroup[] | Prisma.ListEnumTeamGroupFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeamGroup[] | Prisma.ListEnumTeamGroupFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeamGroupFilter<$PrismaModel> | $Enums.TeamGroup
+}
+
 export type NestedBoolFilter<$PrismaModel = never> = {
   equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
   not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
+}
+
+export type NestedEnumTeamGroupWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TeamGroup | Prisma.EnumTeamGroupFieldRefInput<$PrismaModel>
+  in?: $Enums.TeamGroup[] | Prisma.ListEnumTeamGroupFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TeamGroup[] | Prisma.ListEnumTeamGroupFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTeamGroupWithAggregatesFilter<$PrismaModel> | $Enums.TeamGroup
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTeamGroupFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTeamGroupFilter<$PrismaModel>
 }
 
 export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {

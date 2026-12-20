@@ -1,5 +1,5 @@
 // app/components/public/about/vision-mission.tsx
-// Visi di permukaan putih (7 kolom), misi di panel merah (5 kolom). Yang kosong dilewati.
+// Visi dan misi sejajar dalam dua kolom sama lebar, dipisah garis tipis. Misi satu poin per baris. Yang kosong dilewati.
 import type { AboutData } from '~/services/public/about.server';
 import { cn } from '~/lib/utils';
 import { Reveal } from '../shared/reveal';
@@ -8,24 +8,32 @@ import { Container } from '../shared/section';
 export function VisionMission({ about }: { about: AboutData['about'] }) {
   const vision = about.vision.trim();
   const mission = about.mission.trim();
-  if (!vision && !mission) return null;
-  const both = !!vision && !!mission;
+  const missionItems = mission
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^\s*[-*\u2022]\s*/, '').trim())
+    .filter(Boolean);
+  if (!vision && missionItems.length === 0) return null;
+  const both = !!vision && missionItems.length > 0;
   return (
     <section className="py-20 md:py-28">
       <Container>
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className={cn('grid gap-12 lg:gap-0', both && 'lg:grid-cols-2')}>
           {vision ? (
-            <Reveal className={cn(both ? 'lg:col-span-7' : 'lg:col-span-12', both && 'lg:py-10 lg:pr-6')}>
+            <Reveal className={cn(both && 'lg:pr-16')}>
               <h2 className="text-[1.5rem] font-semibold">Visi</h2>
-              <p className="mt-5 max-w-[56ch] text-[1.2rem] leading-[1.7] whitespace-pre-line">{vision}</p>
+              <p className="mt-5 max-w-[48ch] text-[1.15rem] leading-[1.75] whitespace-pre-line">{vision}</p>
             </Reveal>
           ) : null}
-          {mission ? (
-            <Reveal delay={0.1} className={both ? 'lg:col-span-5' : 'lg:col-span-12'}>
-              <div className="h-full rounded-xl bg-brand p-8 text-white md:p-10">
-                <h2 className="text-[1.5rem] font-semibold">Misi</h2>
-                <p className="mt-5 text-[1.1rem] leading-[1.7] whitespace-pre-line">{mission}</p>
-              </div>
+          {missionItems.length > 0 ? (
+            <Reveal delay={0.1} className={cn(both && 'border-t border-line pt-12 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-16')}>
+              <h2 className="text-[1.5rem] font-semibold">Misi</h2>
+              <ul className="mt-5 max-w-[48ch] space-y-4 text-[1.15rem] leading-[1.75]">
+                {missionItems.map((item, i) => (
+                  <li key={i} className="relative pl-6 before:absolute before:top-[0.875em] before:left-0 before:size-1.5 before:-translate-y-1/2 before:rounded-full before:bg-brand">
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           ) : null}
         </div>

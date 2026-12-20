@@ -1,5 +1,6 @@
 // app/services/public/about.server.ts
 import { db } from '~/lib/db.server';
+import type { TeamGroup } from '~/lib/team-groups';
 import { getAbout } from '../about.server';
 import { mediaSelect } from '../helpers.server';
 import { pickMedia, type PublicMedia } from './media';
@@ -8,6 +9,7 @@ export type TeamMemberView = {
   id: string;
   name: string;
   position: string;
+  group: TeamGroup;
   bio: string | null;
   instagramUrl: string | null;
   linkedinUrl: string | null;
@@ -24,6 +26,7 @@ export async function getAboutData() {
         id: true,
         name: true,
         position: true,
+        group: true,
         bio: true,
         instagramUrl: true,
         linkedinUrl: true,
@@ -45,10 +48,11 @@ export async function getAboutData() {
       cover: pickMedia(about?.cover),
     },
     team: team.map(
-      (m: { id: string; name: string; position: string; bio: string | null; instagramUrl: string | null; linkedinUrl: string | null; photo: PublicMedia | null }): TeamMemberView => ({
+      (m: { id: string; name: string; position: string; group: TeamGroup; bio: string | null; instagramUrl: string | null; linkedinUrl: string | null; photo: PublicMedia | null }): TeamMemberView => ({
         id: m.id,
         name: m.name,
         position: m.position,
+        group: m.group,
         bio: m.bio,
         instagramUrl: m.instagramUrl,
         linkedinUrl: m.linkedinUrl,

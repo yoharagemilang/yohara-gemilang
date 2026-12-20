@@ -120,7 +120,8 @@ export default function AdminTentang({ loaderData, actionData }: Route.Component
               </Field>
               <Field data-invalid={errors.mission ? true : undefined}>
                 <FieldLabel htmlFor="mission">Misi</FieldLabel>
-                <Textarea {...field('mission')} rows={4} maxLength={800} />
+                <Textarea {...field('mission')} rows={6} maxLength={800} placeholder={'Menghadirkan acara yang tertata dan tepat waktu\nMenjaga kualitas di setiap detail pelaksanaan\nMendampingi klien dari konsep sampai hari acara'} />
+                <FieldDescription>Satu poin per baris. Tekan Enter untuk poin berikutnya, tampil sebagai daftar bullet di halaman Tentang.</FieldDescription>
                 {errors.mission ? <FieldError>{errors.mission}</FieldError> : null}
               </Field>
             </FieldGroup>
@@ -130,7 +131,7 @@ export default function AdminTentang({ loaderData, actionData }: Route.Component
         <Card>
           <CardHeader>
             <CardTitle>Gambar sampul</CardTitle>
-            <CardDescription>Tampil di samping cerita perusahaan.</CardDescription>
+            <CardDescription>Tampil sebagai foto lebar di bagian atas halaman Tentang.</CardDescription>
           </CardHeader>
           <CardContent>
             <ImageUploader name="coverId" label="Sampul" value={cover} onChange={setCover} error={errors.coverId} />

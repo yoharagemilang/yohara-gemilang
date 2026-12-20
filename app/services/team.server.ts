@@ -4,7 +4,13 @@ import type { TeamInput } from '~/schemas/team';
 import { getMediaDims, mediaSelect, moveInOrder, type ServiceResult } from './helpers.server';
 import { deleteMediaIfUnused } from './media.server';
 
-const order = [{ sortOrder: 'asc' }, { createdAt: 'asc' }] as const;
+const order = [{ group: 'asc' }, { sortOrder: 'asc' }, { createdAt: 'asc' }] as const;
+const inGroup = [{ sortOrder: 'asc' }, { createdAt: 'asc' }] as const;
+
+async function nextSortOrder(group: TeamInput['group']) {
+  const last = await db.teamMember.findFirst({ where: { group }, orderBy: { sortOrder: 'desc' }, select: { sortOrder: true } });
+  return (last?.sortOrder ?? -1) + 1;
+}
 
 export function listTeam() {
   return db.teamMember.findMany({
@@ -23,17 +29,17 @@ async function checkPhoto(photoId: string | null): Promise<ServiceResult> {
 export async function createMember(input: TeamInput): Promise<ServiceResult> {
   const check = await checkPhoto(input.photoId);
   if (!check.ok) return check;
-  const last = await db.teamMember.findFirst({ orderBy: { sortOrder: 'desc' }, select: { sortOrder: true } });
-  await db.teamMember.create({ data: { ...input, sortOrder: (last?.sortOrder ?? -1) + 1 } });
+  await db.teamMember.create({ data: { ...input, sortOrder: await nextSortOrder(input.group) } });
   return { ok: true };
 }
 
 export async function updateMember(id: string, input: TeamInput): Promise<ServiceResult> {
-  const current = await db.teamMember.findUnique({ where: { id }, select: { photoId: true } });
+  const current = await db.teamMember.findUnique({ where: { id }, select: { photoId: true, group: true } });
   if (!current) return { ok: false, message: 'Anggota tim tidak ditemukan' };
   const check = await checkPhoto(input.photoId);
   if (!check.ok) return check;
-  await db.teamMember.update({ where: { id }, data: input });
+  const moved = current.group !== input.group;
+  await db.teamMember.update({ where: { id }, data: moved ? { ...input, sortOrder: await nextSortOrder(input.group) } : input });
   if (current.photoId && current.photoId !== input.photoId) await deleteMediaIfUnused(current.photoId);
   return { ok: true };
 }
@@ -50,7 +56,9 @@ export async function deleteMember(id: string) {
 }
 
 export async function moveMember(id: string, dir: 'up' | 'down') {
-  const all = await db.teamMember.findMany({ orderBy: [...order], select: { id: true } });
+  const current = await db.teamMember.findUnique({ where: { id }, select: { group: true } });
+  if (!current) return;
+  const all = await db.teamMember.findMany({ where: { group: current.group }, orderBy: [...inGroup], select: { id: true } });
   const next = moveInOrder(
     all.map((m) => m.id),
     id,

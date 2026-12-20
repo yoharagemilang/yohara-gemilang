@@ -1,6 +1,6 @@
 // app/routes/admin/tim.tsx
 import { Pencil, Plus, Trash2 } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { data, useFetcher } from 'react-router';
 
 import { ConfirmDelete } from '~/components/admin/confirm-delete';
@@ -10,9 +10,8 @@ import { DragHandle, SortableBody, SortableRow, useOptimisticOrder } from '~/com
 import { useActionToast, useFreshErrors } from '~/components/admin/use-action-feedback';
 import { Avatar, AvatarFallback, AvatarImage } from '~/components/ui/avatar';
 import { Button } from '~/components/ui/button';
-import { Card, CardContent } from '~/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '~/components/ui/card';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '~/components/ui/dialog';
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '~/components/ui/empty';
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Spinner } from '~/components/ui/spinner';
@@ -20,6 +19,7 @@ import { Switch } from '~/components/ui/switch';
 import { Table, TableCell, TableHead, TableHeader, TableRow } from '~/components/ui/table';
 import { Textarea } from '~/components/ui/textarea';
 import { cldUrl, useCloudName } from '~/lib/cloudinary-url';
+import { TEAM_GROUP_LABEL, TEAM_GROUPS, type TeamGroup } from '~/lib/team-groups';
 import { type ActionResult, fieldErrors, firstErrors } from '~/schemas/common';
 import type { MediaItem } from '~/schemas/media';
 import { teamSchema } from '~/schemas/team';
@@ -39,6 +39,7 @@ export async function loader() {
       id: m.id,
       name: m.name,
       position: m.position,
+      group: m.group,
       bio: m.bio ?? '',
       instagramUrl: m.instagramUrl ?? '',
       linkedinUrl: m.linkedinUrl ?? '',
@@ -109,87 +110,46 @@ function MemberAvatar({ member }: { member: Pick<Member, 'name' | 'photo'> }) {
   );
 }
 
+type Editing = { kind: 'edit'; member: Member } | { kind: 'new'; group: TeamGroup } | null;
+type Submit = (values: Record<string, string>) => void;
+
+const GROUP_HINT: Record<TeamGroup, string> = {
+  LEADERSHIP: 'Tampil paling besar dengan profil lengkap. Gunakan foto potret 9:16.',
+  CORE: 'Tampil sedang dengan profil singkat. Gunakan foto potret 9:16.',
+  TEAM: 'Tampil kecil, hanya foto tanpa nama dan jabatan. Gunakan foto landscape.',
+};
+
 export default function AdminTim({ loaderData }: Route.ComponentProps) {
   const { members } = loaderData;
   const fetcher = useFetcher<ActionResult>();
-  const [editing, setEditing] = useState<Member | 'new' | null>(null);
+  const [editing, setEditing] = useState<Editing>(null);
   const [deleting, setDeleting] = useState<Member | null>(null);
 
   useActionToast(fetcher.data, () => setEditing(null));
 
-  const submit = (values: Record<string, string>) => fetcher.submit(values, { method: 'post' });
-  const { ordered, reorder, move } = useOptimisticOrder(members, (ids) => submit({ intent: 'reorder', ids: JSON.stringify(ids) }), fetcher.data?.ok === false);
+  const submit: Submit = (values) => fetcher.submit(values, { method: 'post' });
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold">Tim</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Orang-orang di balik Yohara Gemilang. Urutan di sini sama dengan urutan di situs.</p>
-        </div>
-        <Button onClick={() => setEditing('new')}>
-          <Plus />
-          Tambah anggota
-        </Button>
+      <div>
+        <h1 className="text-2xl font-bold">Tim</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Orang-orang di balik Yohara Gemilang, dibagi tiga kelompok. Urutan di tiap kelompok sama dengan urutan di situs.</p>
       </div>
 
-      {members.length === 0 ? (
-        <Empty className="border">
-          <EmptyHeader>
-            <EmptyTitle>Belum ada anggota tim</EmptyTitle>
-            <EmptyDescription>Tambahkan anggota pertama agar tampil di halaman Tentang.</EmptyDescription>
-          </EmptyHeader>
-        </Empty>
-      ) : (
-        <Card>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-32">Urutan</TableHead>
-                  <TableHead>Anggota</TableHead>
-                  <TableHead className="w-28">Tampil</TableHead>
-                  <TableHead className="w-28 text-right">Aksi</TableHead>
-                </TableRow>
-              </TableHeader>
-              <SortableBody ids={ordered.map((x) => x.id)} onReorder={reorder}>
-                {ordered.map((m, i) => (
-                  <SortableRow key={m.id} id={m.id}>
-                    <TableCell>
-                      <div className="flex items-center gap-1">
-                        <DragHandle label={m.name} />
-                        <OrderButtons index={i} total={ordered.length} onMove={(dir) => move(m.id, dir)} />
-                      </div>
-                    </TableCell>
-                    <TableCell className="whitespace-normal">
-                      <div className="flex items-center gap-3">
-                        <MemberAvatar member={m} />
-                        <div className="min-w-0">
-                          <p className="font-medium">{m.name}</p>
-                          <p className="text-sm text-muted-foreground">{m.position}</p>
-                        </div>
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <Switch aria-label={`Tampilkan ${m.name}`} checked={m.isPublished} onCheckedChange={(checked) => submit({ intent: 'toggle', id: m.id, isPublished: String(checked) })} />
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <Button variant="ghost" size="icon-sm" aria-label={`Ubah ${m.name}`} onClick={() => setEditing(m)}>
-                        <Pencil />
-                      </Button>
-                      <Button variant="ghost" size="icon-sm" aria-label={`Hapus ${m.name}`} onClick={() => setDeleting(m)}>
-                        <Trash2 />
-                      </Button>
-                    </TableCell>
-                  </SortableRow>
-                ))}
-              </SortableBody>
-            </Table>
-          </CardContent>
-        </Card>
-      )}
+      {TEAM_GROUPS.map((group) => (
+        <GroupCard
+          key={group}
+          group={group}
+          all={members}
+          failed={fetcher.data?.ok === false}
+          submit={submit}
+          onAdd={() => setEditing({ kind: 'new', group })}
+          onEdit={(member) => setEditing({ kind: 'edit', member })}
+          onDelete={setDeleting}
+        />
+      ))}
 
-      <MemberDialog key={editing === 'new' ? 'new' : (editing?.id ?? 'closed')} member={editing} onClose={() => setEditing(null)} fetcher={fetcher} />
+      <MemberDialog key={editing ? (editing.kind === 'edit' ? editing.member.id : `new-${editing.group}`) : 'closed'} editing={editing} onClose={() => setEditing(null)} fetcher={fetcher} />
 
       <ConfirmDelete
         open={!!deleting}
@@ -205,15 +165,87 @@ export default function AdminTim({ loaderData }: Route.ComponentProps) {
   );
 }
 
-function MemberDialog({ member, onClose, fetcher }: { member: Member | 'new' | null; onClose: () => void; fetcher: ReturnType<typeof useFetcher<ActionResult>> }) {
-  const current = member && member !== 'new' ? member : null;
+function GroupCard({ group, all, failed, submit, onAdd, onEdit, onDelete }: { group: TeamGroup; all: Member[]; failed: boolean; submit: Submit; onAdd: () => void; onEdit: (m: Member) => void; onDelete: (m: Member) => void }) {
+  const members = useMemo(() => all.filter((m) => m.group === group), [all, group]);
+  const { ordered, reorder, move } = useOptimisticOrder(members, (ids) => submit({ intent: 'reorder', ids: JSON.stringify(ids) }), failed);
+
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <CardTitle>{TEAM_GROUP_LABEL[group]}</CardTitle>
+            <CardDescription>{GROUP_HINT[group]}</CardDescription>
+          </div>
+          <Button variant="outline" size="sm" onClick={onAdd}>
+            <Plus />
+            Tambah
+          </Button>
+        </div>
+      </CardHeader>
+      <CardContent>
+        {ordered.length === 0 ? (
+          <p className="py-6 text-center text-sm text-muted-foreground">Belum ada anggota di kelompok ini.</p>
+        ) : (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-32">Urutan</TableHead>
+                <TableHead>Anggota</TableHead>
+                <TableHead className="w-28">Tampil</TableHead>
+                <TableHead className="w-28 text-right">Aksi</TableHead>
+              </TableRow>
+            </TableHeader>
+            <SortableBody ids={ordered.map((x) => x.id)} onReorder={reorder}>
+              {ordered.map((m, i) => (
+                <SortableRow key={m.id} id={m.id}>
+                  <TableCell>
+                    <div className="flex items-center gap-1">
+                      <DragHandle label={m.name} />
+                      <OrderButtons index={i} total={ordered.length} onMove={(dir) => move(m.id, dir)} />
+                    </div>
+                  </TableCell>
+                  <TableCell className="whitespace-normal">
+                    <div className="flex items-center gap-3">
+                      <MemberAvatar member={m} />
+                      <div className="min-w-0">
+                        <p className="font-medium">{m.name}</p>
+                        <p className="text-sm text-muted-foreground">{m.position}</p>
+                      </div>
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <Switch aria-label={`Tampilkan ${m.name}`} checked={m.isPublished} onCheckedChange={(checked) => submit({ intent: 'toggle', id: m.id, isPublished: String(checked) })} />
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Button variant="ghost" size="icon-sm" aria-label={`Ubah ${m.name}`} onClick={() => onEdit(m)}>
+                      <Pencil />
+                    </Button>
+                    <Button variant="ghost" size="icon-sm" aria-label={`Hapus ${m.name}`} onClick={() => onDelete(m)}>
+                      <Trash2 />
+                    </Button>
+                  </TableCell>
+                </SortableRow>
+              ))}
+            </SortableBody>
+          </Table>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function MemberDialog({ editing, onClose, fetcher }: { editing: Editing; onClose: () => void; fetcher: ReturnType<typeof useFetcher<ActionResult>> }) {
+  const current = editing?.kind === 'edit' ? editing.member : null;
   const saving = fetcher.state !== 'idle';
   const errors = useFreshErrors(fetcher.data);
   const [photo, setPhoto] = useState<MediaItem | null>(current?.photo ?? null);
   const [published, setPublished] = useState(current?.isPublished ?? true);
+  const [group, setGroup] = useState<TeamGroup>(current?.group ?? (editing?.kind === 'new' ? editing.group : 'CORE'));
+  const landscape = group === 'TEAM';
 
   return (
-    <Dialog open={member !== null} onOpenChange={(o) => !o && onClose()}>
+    <Dialog open={editing !== null} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="max-h-[calc(100svh-2rem)] grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{current ? 'Ubah anggota tim' : 'Tambah anggota tim'}</DialogTitle>
@@ -224,7 +256,30 @@ function MemberDialog({ member, onClose, fetcher }: { member: Member | 'new' | n
           <input type="hidden" name="intent" value="save" />
           <input type="hidden" name="id" value={current?.id ?? ''} />
           <FieldGroup>
-            <ImageUploader name="photoId" label="Foto" description="Boleh potret atau persegi. Wajah di tengah gambar" value={photo} onChange={setPhoto} orientation="any" aspect={1} previewClassName="max-w-48" error={errors.photoId} />
+            <Field data-invalid={errors.group ? true : undefined}>
+              <FieldLabel id="group-label">Kelompok</FieldLabel>
+              <input type="hidden" name="group" value={group} />
+              <div role="group" aria-labelledby="group-label" className="flex flex-wrap gap-2">
+                {TEAM_GROUPS.map((g) => (
+                  <Button key={g} type="button" size="sm" variant={group === g ? 'default' : 'outline'} aria-pressed={group === g} onClick={() => setGroup(g)}>
+                    {TEAM_GROUP_LABEL[g]}
+                  </Button>
+                ))}
+              </div>
+              {errors.group ? <FieldError>{errors.group}</FieldError> : null}
+            </Field>
+
+            <ImageUploader
+              name="photoId"
+              label="Foto"
+              description={landscape ? 'Foto landscape 4:3. Wajah di tengah gambar' : 'Foto potret 9:16. Wajah di tengah gambar'}
+              value={photo}
+              onChange={setPhoto}
+              orientation="any"
+              aspect={landscape ? 4 / 3 : 9 / 16}
+              previewClassName={landscape ? 'max-w-64' : 'max-w-36'}
+              error={errors.photoId}
+            />
 
             <Field data-invalid={errors.name ? true : undefined}>
               <FieldLabel htmlFor="name">Nama</FieldLabel>
