@@ -27,7 +27,7 @@ export function getHero() {
 type SaveResult = { ok: true } | { ok: false; field: string; message: string };
 
 export async function saveHero(input: HeroInput): Promise<SaveResult> {
-  const { slides, ...fields } = input;
+  const { slides } = input;
   const ids = slides.map((s) => s.mediaId);
 
   if (ids.length > 0) {
@@ -53,10 +53,11 @@ export async function saveHero(input: HeroInput): Promise<SaveResult> {
   });
 
   await db.$transaction([
+    // Kolom teks lama di tabel hero tidak dipakai lagi (teks hero ada di kode); diisi kosong agar baris tetap valid
     db.hero.upsert({
       where: { id: 'main' },
-      create: { id: 'main', ...fields },
-      update: fields,
+      create: { id: 'main', eyebrow: '', heading: '', headingAccent: '', description: '', primaryLabel: '', primaryHref: '/' },
+      update: {},
     }),
     db.heroSlide.deleteMany({ where: { heroId: 'main' } }),
     db.heroSlide.createMany({

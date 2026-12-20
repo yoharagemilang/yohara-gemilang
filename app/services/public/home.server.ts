@@ -14,17 +14,6 @@ export type HeroSlideView = PublicMedia & {
   captionMeta: string | null;
 };
 
-const fallbackHero = {
-  eyebrow: 'Event Organizer',
-  heading: 'Dari Sebuah Ide,',
-  headingAccent: 'Menjadi Sebuah Karya.',
-  description: 'Mitra profesional dalam perencanaan, pengembangan konsep, produksi, dan penyelenggaraan event yang mengedepankan kualitas, inovasi, serta kesempurnaan dalam setiap detail.',
-  primaryLabel: 'Konsultasi gratis',
-  primaryHref: '/kontak',
-  secondaryLabel: 'Lihat portofolio' as string | null,
-  secondaryHref: '/portofolio' as string | null,
-};
-
 export async function getHomeData() {
   const [hero, services, partners, projects, articles, faqs] = await Promise.all([
     getHero(),
@@ -78,14 +67,6 @@ export async function getHomeData() {
 
   return {
     hero: {
-      eyebrow: hero?.eyebrow ?? fallbackHero.eyebrow,
-      heading: hero?.heading ?? fallbackHero.heading,
-      headingAccent: hero?.headingAccent ?? fallbackHero.headingAccent,
-      description: hero?.description ?? fallbackHero.description,
-      primaryLabel: hero?.primaryLabel ?? fallbackHero.primaryLabel,
-      primaryHref: hero?.primaryHref ?? fallbackHero.primaryHref,
-      secondaryLabel: hero ? hero.secondaryLabel : fallbackHero.secondaryLabel,
-      secondaryHref: hero ? hero.secondaryHref : fallbackHero.secondaryHref,
       slides: (hero?.slides ?? []).map(
         (s: { id: string; captionTitle: string | null; captionMeta: string | null; media: PublicMedia & { duration: number | null } }): HeroSlideView => ({
           id: s.id,

@@ -23,7 +23,7 @@ export function ServicesSection({ services }: { services: HomeData['services'] }
             </Link>
           </div>
         </Reveal>
-        <ServiceGrid services={services} />
+        <ServiceGrid services={services} hrefFor={(s) => `/portofolio?layanan=${encodeURIComponent(s.id)}`} />
       </Container>
     </section>
   );
