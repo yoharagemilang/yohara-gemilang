@@ -29,7 +29,8 @@ function GroupSection({ group, members, soft }: { group: TeamGroup; members: Mem
     <section className={cn('py-20 md:py-28', soft && 'bg-soft')}>
       <Container>
         <Reveal>
-          <h2 className="mb-12 text-[clamp(1.6rem,3vw,2.3rem)] leading-[1.2] font-semibold text-balance md:mb-16">{TEAM_GROUP_LABEL[group]}</h2>
+          <h2 className="text-[clamp(1.6rem,3vw,2.3rem)] leading-tight font-semibold text-balance">{TEAM_GROUP_LABEL[group]}</h2>
+          <span aria-hidden className="mt-3 mb-12 block h-1 w-10 rounded-full bg-brand md:mb-16" />
         </Reveal>
         <div className={cn('grid', gridClass(group, members.length))}>
           {members.map((m, i) => (

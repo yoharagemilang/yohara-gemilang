@@ -7,8 +7,8 @@ export const aboutSchema = z.object({
   subtitle: requiredText('Subjudul', 200),
   // HTML dari editor. Dibersihkan dan dicek tidak kosong di service.
   contentHtml: z.string().max(60000, 'Cerita terlalu panjang'),
-  vision: plainText(400),
-  mission: plainText(800),
+  vision: plainText(5000),
+  mission: plainText(10000),
   foundedYear: z
     .string()
     .trim()

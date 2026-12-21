@@ -6,6 +6,6 @@ export type TeamGroup = (typeof TEAM_GROUPS)[number];
 
 export const TEAM_GROUP_LABEL: Record<TeamGroup, string> = {
   LEADERSHIP: 'Leadership',
-  CORE: 'Core team',
-  TEAM: 'Our team',
+  CORE: 'Core Team',
+  TEAM: 'Our Team',
 };
