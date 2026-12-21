@@ -5,7 +5,7 @@ import { db } from '~/lib/db.server';
 import { mediaSelect } from '../helpers.server';
 import { pickMedia, type PublicMedia } from './media';
 
-export const PORTFOLIO_PAGE_SIZE = 9;
+export const PORTFOLIO_PAGE_SIZE = 10;
 
 export type PortfolioListItem = {
   id: string;
@@ -55,7 +55,7 @@ function toItem(p: Row): PortfolioListItem {
   };
 }
 
-export async function getPortfolioList({ serviceId, page }: { serviceId: string | null; page: number }) {
+export async function getPortfolioList({ serviceId, year, page }: { serviceId: string | null; year?: number | null; page: number }) {
   // Hanya layanan yang punya proyek terbit yang tampil sebagai filter.
   const filters: { id: string; title: string }[] = await db.service.findMany({
     where: { isPublished: true, projects: { some: { status: 'PUBLISHED' } } },
@@ -63,7 +63,22 @@ export async function getPortfolioList({ serviceId, page }: { serviceId: string 
     select: { id: true, title: true },
   });
   const activeId = serviceId && filters.some((f) => f.id === serviceId) ? serviceId : null;
-  const where = { status: 'PUBLISHED' as const, ...(activeId ? { serviceId: activeId } : {}) };
+
+  // Tahun yang punya proyek terbit, terbaru dulu.
+  const yearRows: { year: number }[] = await db.portfolioProject.findMany({
+    where: { status: 'PUBLISHED' },
+    distinct: ['year'],
+    orderBy: { year: 'desc' },
+    select: { year: true },
+  });
+  const years = yearRows.map((r) => r.year);
+  const activeYear = year && years.includes(year) ? year : null;
+
+  const where = {
+    status: 'PUBLISHED' as const,
+    ...(activeId ? { serviceId: activeId } : {}),
+    ...(activeYear ? { year: activeYear } : {}),
+  };
 
   const total: number = await db.portfolioProject.count({ where });
   const pages = Math.max(1, Math.ceil(total / PORTFOLIO_PAGE_SIZE));
@@ -77,7 +92,7 @@ export async function getPortfolioList({ serviceId, page }: { serviceId: string 
     select: listSelect,
   });
 
-  return { projects: rows.map(toItem), filters, activeId, page: current, pages, total };
+  return { projects: rows.map(toItem), filters, years, activeId, activeYear, page: current, pages, total };
 }
 
 export type ProjectDetail = {

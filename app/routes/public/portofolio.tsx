@@ -1,5 +1,5 @@
 // app/routes/public/portofolio.tsx
-// Daftar portofolio: ?layanan=<id> memfilter, ?halaman=<n> memilih halaman.
+// Daftar portofolio: ?layanan=<id> dan ?tahun=<yyyy> memfilter, ?halaman=<n> memilih halaman.
 import { redirect } from 'react-router';
 
 import { PortfolioGridSection } from '~/components/public/portfolio/portfolio-grid-section';
@@ -13,10 +13,16 @@ export async function loader({ request }: Route.LoaderArgs) {
   const url = new URL(request.url);
   const page = Number.parseInt(url.searchParams.get('halaman') ?? '1', 10);
   const serviceId = url.searchParams.get('layanan');
-  const data = await getPortfolioList({ serviceId, page: Number.isFinite(page) ? page : 1 });
-  // Layanan tidak dikenal atau belum punya proyek terbit: kembali ke daftar lengkap
-  if (serviceId && (!data.activeId || data.projects.length === 0) && !url.searchParams.has('halaman')) {
-    throw redirect('/portofolio');
+  const yearParam = url.searchParams.get('tahun');
+  const year = yearParam ? Number.parseInt(yearParam, 10) : null;
+  const data = await getPortfolioList({ serviceId, year: year !== null && Number.isFinite(year) ? year : null, page: Number.isFinite(page) ? page : 1 });
+  // Layanan atau tahun tidak dikenal: buang dari alamat dan tampilkan sisanya
+  if ((serviceId && !data.activeId) || (yearParam && !data.activeYear)) {
+    const qs = new URLSearchParams();
+    if (data.activeId) qs.set('layanan', data.activeId);
+    if (data.activeYear) qs.set('tahun', String(data.activeYear));
+    const q = qs.toString();
+    throw redirect(q ? `/portofolio?${q}` : '/portofolio');
   }
   return data;
 }
@@ -40,7 +46,7 @@ export function meta({ matches }: Route.MetaArgs) {
 export default function Portofolio({ loaderData }: Route.ComponentProps) {
   return (
     <>
-      <PageHero title="Acara yang pernah kami kerjakan" description="Pilih jenis layanan untuk menyaring proyek." />
+      <PageHero title="Acara yang pernah kami kerjakan" description="Pilih layanan dan tahun untuk menyaring proyek." />
       <PortfolioGridSection data={loaderData} />
     </>
   );
