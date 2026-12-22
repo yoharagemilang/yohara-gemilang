@@ -41,6 +41,8 @@ const listSelect = {
 } as const;
 
 const newest = [{ publishedAt: 'desc' }, { createdAt: 'desc' }] as const;
+// Daftar proyek: tahun acara terbaru dulu, lalu yang terakhir diterbitkan.
+const byYear = [{ year: 'desc' }, ...newest] as const;
 
 function toItem(p: Row): PortfolioListItem {
   return {
@@ -86,7 +88,7 @@ export async function getPortfolioList({ serviceId, year, page }: { serviceId: s
 
   const rows: Row[] = await db.portfolioProject.findMany({
     where,
-    orderBy: [...newest],
+    orderBy: [...byYear],
     skip: (current - 1) * PORTFOLIO_PAGE_SIZE,
     take: PORTFOLIO_PAGE_SIZE,
     select: listSelect,
