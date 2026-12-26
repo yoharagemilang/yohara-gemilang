@@ -11,11 +11,13 @@ export type CldOptions = {
   quality?: 'auto' | number;
   /** VIDEO menghasilkan gambar sampul dari frame pertama video */
   kind?: 'IMAGE' | 'VIDEO';
+  /** jpg memaksa JPEG (untuk gambar Open Graph, karena sebagian aplikasi chat gagal membaca avif/webp) */
+  format?: 'jpg';
 };
 
 export function cldUrl(cloudName: string, publicId: string, o: CldOptions = {}) {
   const video = o.kind === 'VIDEO';
-  const t = video ? ['so_0', `q_${o.quality ?? 'auto'}`] : ['f_auto', `q_${o.quality ?? 'auto'}`];
+  const t = video ? ['so_0', `q_${o.quality ?? 'auto'}`] : [o.format === 'jpg' ? 'f_jpg' : 'f_auto', `q_${o.quality ?? 'auto'}`];
   if (o.w) t.push(`w_${o.w}`);
   if (o.h) t.push(`h_${o.h}`);
   if (o.w || o.h) {

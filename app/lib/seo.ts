@@ -54,7 +54,7 @@ export function seoMeta(matches: Matches, o: SeoOptions): MetaTag[] {
   const img = o.image ?? null;
   const imgUrl =
     img && cloudName
-      ? cldUrl(cloudName, img.publicId, { w: 1200, h: 630, crop: "fill", gravity: "auto" })
+      ? cldUrl(cloudName, img.publicId, { w: 1200, h: 630, crop: "fill", gravity: "auto", format: "jpg" })
       : base
         ? `${base}/og-default.png`
         : null;
@@ -74,6 +74,7 @@ export function seoMeta(matches: Matches, o: SeoOptions): MetaTag[] {
     ...(imgUrl
       ? [
           { property: "og:image", content: imgUrl },
+          { property: "og:image:type", content: img && cloudName ? "image/jpeg" : "image/png" },
           { property: "og:image:width", content: "1200" },
           { property: "og:image:height", content: "630" },
           { property: "og:image:alt", content: imgAlt },
@@ -154,7 +155,7 @@ export function articleLd(
     mainEntityOfPage: absoluteUrl(matches, a.path),
     datePublished: a.publishedAt ?? undefined,
     image:
-      a.cover && cloudName ? [cldUrl(cloudName, a.cover.publicId, { w: 1200, h: 630, crop: "fill", gravity: "auto" })] : undefined,
+      a.cover && cloudName ? [cldUrl(cloudName, a.cover.publicId, { w: 1200, h: 630, crop: "fill", gravity: "auto", format: "jpg" })] : undefined,
     author: site ? { "@type": "Organization", name: site.companyName } : undefined,
     publisher: site ? { "@type": "Organization", "@id": `${site.siteUrl}/#organization`, name: site.companyName } : undefined,
   };
