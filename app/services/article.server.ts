@@ -1,4 +1,5 @@
 // app/services/article.server.ts
+import { ADMIN_PAGE_SIZE, pageCount } from '~/lib/admin-page';
 import { db } from '~/lib/db.server';
 import { isLandscape } from '~/lib/image-rules';
 import { readingMinutes } from '~/lib/reading-time';
@@ -23,6 +24,29 @@ export function listArticles({ q, status, take }: { q?: string; status?: Status;
     take,
     include: { cover: { select: mediaSelect } },
   });
+}
+
+/** Satu halaman daftar untuk tabel admin. Halaman di luar jangkauan dirapikan ke halaman terakhir. */
+export async function listArticlesPage({ q, status, page, pageSize = ADMIN_PAGE_SIZE }: { q?: string; status?: Status; page: number; pageSize?: number }) {
+  const where = {
+    ...(status ? { status } : {}),
+    ...(q
+      ? {
+          OR: [{ title: { contains: q, mode: 'insensitive' as const } }, { category: { contains: q, mode: 'insensitive' as const } }],
+        }
+      : {}),
+  };
+  const total = await db.article.count({ where });
+  const pages = pageCount(total, pageSize);
+  const current = Math.min(Math.max(1, page), pages);
+  const items = await db.article.findMany({
+    where,
+    orderBy: [{ createdAt: 'desc' }],
+    skip: (current - 1) * pageSize,
+    take: pageSize,
+    include: { cover: { select: mediaSelect } },
+  });
+  return { items, total, pages, page: current, pageSize };
 }
 
 export function getArticleBySlug(slug: string) {

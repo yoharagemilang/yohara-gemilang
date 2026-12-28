@@ -1,4 +1,5 @@
 // app/services/portfolio.server.ts
+import { ADMIN_PAGE_SIZE, pageCount } from '~/lib/admin-page';
 import { db } from '~/lib/db.server';
 import { isLandscape } from '~/lib/image-rules';
 import { sanitizeRichText } from '~/lib/sanitize.server';
@@ -26,6 +27,33 @@ export function listProjects({ q, status, take }: { q?: string; status?: Status;
       _count: { select: { images: true } },
     },
   });
+}
+
+/** Satu halaman daftar untuk tabel admin. Halaman di luar jangkauan dirapikan ke halaman terakhir. */
+export async function listProjectsPage({ q, status, page, pageSize = ADMIN_PAGE_SIZE }: { q?: string; status?: Status; page: number; pageSize?: number }) {
+  const where = {
+    ...(status ? { status } : {}),
+    ...(q
+      ? {
+          OR: [{ title: { contains: q, mode: 'insensitive' as const } }, { city: { contains: q, mode: 'insensitive' as const } }],
+        }
+      : {}),
+  };
+  const total = await db.portfolioProject.count({ where });
+  const pages = pageCount(total, pageSize);
+  const current = Math.min(Math.max(1, page), pages);
+  const items = await db.portfolioProject.findMany({
+    where,
+    orderBy: [{ createdAt: 'desc' }],
+    skip: (current - 1) * pageSize,
+    take: pageSize,
+    include: {
+      cover: { select: mediaSelect },
+      service: { select: { title: true } },
+      _count: { select: { images: true } },
+    },
+  });
+  return { items, total, pages, page: current, pageSize };
 }
 
 export function getProjectBySlug(slug: string) {

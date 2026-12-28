@@ -3,6 +3,7 @@ import { ImageIcon, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { Form, Link, data, useFetcher, useSubmit } from 'react-router';
 
+import { AdminPagination } from '~/components/admin/admin-pagination';
 import { ConfirmDelete } from '~/components/admin/confirm-delete';
 import { useActionToast, useFlashToast } from '~/components/admin/use-action-feedback';
 import { CldImage } from '~/components/cld-image';
@@ -14,9 +15,10 @@ import { Input } from '~/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '~/components/ui/select';
 import { Switch } from '~/components/ui/switch';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '~/components/ui/table';
+import { parsePage } from '~/lib/admin-page';
 import type { ActionResult } from '~/schemas/common';
 import type { MediaItem } from '~/schemas/media';
-import { deleteProject, listProjects, setProjectFeatured, setProjectStatus } from '~/services/portfolio.server';
+import { deleteProject, listProjectsPage, setProjectFeatured, setProjectStatus } from '~/services/portfolio.server';
 import type { Route } from './+types/portofolio';
 
 export function meta(_: Route.MetaArgs) {
@@ -34,11 +36,15 @@ export async function loader({ request }: Route.LoaderArgs) {
   const q = url.searchParams.get('q')?.trim().slice(0, 80) || undefined;
   const raw = url.searchParams.get('status');
   const status = raw === 'PUBLISHED' || raw === 'DRAFT' ? raw : undefined;
-  const projects = await listProjects({ q, status, take: 100 });
+  const result = await listProjectsPage({ q, status, page: parsePage(url) });
   return {
     q: q ?? '',
     status: status ?? 'all',
-    projects: projects.map((p) => ({
+    page: result.page,
+    pages: result.pages,
+    total: result.total,
+    pageSize: result.pageSize,
+    projects: result.items.map((p) => ({
       id: p.id,
       title: p.title,
       slug: p.slug,
@@ -81,7 +87,7 @@ export async function action({ request }: Route.ActionArgs) {
 type Project = Route.ComponentProps['loaderData']['projects'][number];
 
 export default function AdminPortofolio({ loaderData }: Route.ComponentProps) {
-  const { projects, q, status } = loaderData;
+  const { projects, q, status, page, pages, total, pageSize } = loaderData;
   const fetcher = useFetcher<ActionResult>();
   const submit = useSubmit();
   const [deleting, setDeleting] = useState<Project | null>(null);
@@ -91,6 +97,14 @@ export default function AdminPortofolio({ loaderData }: Route.ComponentProps) {
 
   const act = (values: Record<string, string>) => fetcher.submit(values, { method: 'post' });
   const filtered = q !== '' || status !== 'all';
+  const hrefFor = (p: number) => {
+    const next = new URLSearchParams();
+    if (q) next.set('q', q);
+    if (status !== 'all') next.set('status', status);
+    if (p > 1) next.set('halaman', String(p));
+    const s = next.toString();
+    return s ? `/admin/portofolio?${s}` : '/admin/portofolio';
+  };
 
   return (
     <div className="space-y-6">
@@ -198,6 +212,8 @@ export default function AdminPortofolio({ loaderData }: Route.ComponentProps) {
           </CardContent>
         </Card>
       )}
+
+      <AdminPagination page={page} pages={pages} total={total} pageSize={pageSize} hrefFor={hrefFor} />
 
       <ConfirmDelete
         open={!!deleting}
